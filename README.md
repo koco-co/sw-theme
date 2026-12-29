@@ -51,4 +51,6 @@ sw-theme/
 ./scripts/verify-obsidian-shots.sh --public --out /tmp/sw-theme-shots
 ```
 
+> **截图脚本前提**：`./scripts/verify-obsidian-shots.sh` 依赖本机已运行 Obsidian 且在设置中启用 `Obsidian CLI`（`obsidian` 命令在 `PATH` 中）。脚本会临时复制 `SHOWCASE.md` 到目标 Vault 并在退出时自动删除与恢复原明暗模式；传入 `--public` 时在 macOS 上通过 Swift `AppKit` 裁剪侧边栏、顶栏与状态栏以脱敏（未安装 Swift 时回退为直接输出原图并打印告警）。
+
 脚本会执行 shell 语法检查、临时目录安装冒烟测试、CSS 大括号与禁用旧 token 扫描、`@import` 与字体资源路径验证，以及 `DESIGN.md` 与 Typora / Obsidian CSS 变量的自动对齐校验。GitHub Actions（`.github/workflows/check.yml`）在每次 `push` 与 `pull_request` 时会自动运行同一套校验。
