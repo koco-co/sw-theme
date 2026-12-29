@@ -6,9 +6,10 @@
 
 ```text
 sw-theme/
+├── DESIGN.md                       # 公共视觉设计规范（色彩、字体、间距、组件、源码态）
 ├── fonts/                          # 顶层字体，供安装脚本分发
 ├── scripts/                        # 安装脚本
-├── typora/claude-like/             # 浅色 / 灰蓝 grey / 深色 dark 三套 CSS
+├── typora/claude-like/             # base.css 公共样式 + 浅色 / 灰蓝 grey / 深色 dark 变量入口
 └── obsidian/claude-minimal/        # Claude for Minimal.css
 ```
 
@@ -23,7 +24,7 @@ sw-theme/
 ./scripts/install-typora.sh --dry-run
 ```
 
-脚本会复制三套 CSS 和所需字体到目标目录；重启 Typora 后，在主题菜单选择 `Claude-like`、`Claude-like Grey` 或 `Claude-like Dark`。macOS 默认主题目录是 `~/Library/Application Support/abnerworks.Typora/themes`，可用环境变量 `TYPORA_THEMES_DIR` 覆盖。字体统一由脚本从顶层 `fonts/anthropic/` 安装。
+脚本会复制三套主题入口 CSS、公共 `base.css` 和所需字体到目标目录；重启 Typora 后，在主题菜单选择 `Claude-like`、`Claude-like Grey` 或 `Claude-like Dark`。macOS 默认主题目录是 `~/Library/Application Support/abnerworks.Typora/themes`，可用环境变量 `TYPORA_THEMES_DIR` 覆盖。字体统一由脚本从顶层 `fonts/anthropic/` 安装。
 
 ## Obsidian
 

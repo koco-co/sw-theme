@@ -14,9 +14,10 @@ usage() {
   cat <<'EOF'
 Usage: install-typora.sh [--dry-run] [THEMES_DIR]
 
-Copies the three claude-like CSS themes and the Anthropic Serif/Sans/MonoWeb
-fonts into the Typora themes directory. The target defaults to the platform's
-Typora themes directory; TYPORA_THEMES_DIR overrides it.
+Copies the shared base.css, the three claude-like CSS theme variants, and the
+Anthropic Serif/Sans/MonoWeb fonts into the Typora themes directory. The target
+defaults to the platform's Typora themes directory; TYPORA_THEMES_DIR overrides
+it.
 
 Options:
   --dry-run   Print what would be installed without writing anything.
@@ -75,7 +76,8 @@ for css in "${THEME_CSS[@]}"; do
   copy_file "$THEME_SRC/$css" "$TARGET_DIR/$css"
 done
 
-# The Typora CSS loads fonts with url("./claude-like/fonts/<name>.ttf").
+# Variant themes import "./claude-like/base.css", which resolves fonts at "./fonts/<name>.ttf".
+copy_file "$THEME_SRC/base.css" "$TARGET_DIR/claude-like/base.css"
 copy_fonts "$FONT_SRC" "$TARGET_DIR/claude-like/fonts" "${TYPORA_FONTS[@]}"
 
 if [ "$DRY_RUN" = "1" ]; then
