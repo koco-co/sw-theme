@@ -384,6 +384,32 @@ blockquote blockquote {
     padding-right: 0;
 }
 
+/* GitHub-style Alerts: mirror Claude Artifact preview (quiet 4px left-bar quote) */
+#write .md-alert {
+    border: 0;
+    border-left: 4px solid var(--quote-border-color);
+    background-color: transparent;
+    border-radius: 0;
+    margin: 0.75em 0 0.75em 0.5em;
+    padding: 0 0 0 1em;
+    color: var(--quote-text-color);
+}
+
+#write .md-alert .md-alert-text,
+#write .md-alert .md-alert-text-note,
+#write .md-alert .md-alert-text-tip,
+#write .md-alert .md-alert-text-important,
+#write .md-alert .md-alert-text-warning,
+#write .md-alert .md-alert-text-caution {
+    color: var(--quote-text-color);
+    font-weight: 400;
+    font-size: 1em;
+}
+
+#write .md-alert .md-alert-text svg {
+    display: none;
+}
+
 /* Tables: horizontal hairlines only, respect column alignment */
 table {
     padding: 0;
@@ -623,6 +649,47 @@ pre.md-fences[lang]:not([lang=""])::before {
     color: var(--code-text-color) !important;
 }
 
+/* Language-specific CM5 token fixes (matched to Typora mode.min.js) */
+.md-fences[lang="yaml"] .cm-def,
+.md-fences[lang="yml"] .cm-def {
+    color: var(--code-text-color) !important;
+}
+
+.md-fences[lang="yaml"] .cm-atom,
+.md-fences[lang="yml"] .cm-atom {
+    color: var(--code-property-color) !important;
+}
+
+.md-fences[lang="yaml"] .cm-meta,
+.md-fences[lang="yml"] .cm-meta {
+    color: var(--code-punct-color) !important;
+}
+
+.md-fences[lang="yaml"] .cm-variable-2,
+.md-fences[lang="yml"] .cm-variable-2 {
+    color: var(--code-param-color) !important;
+}
+
+.md-fences[lang="yaml"] .cm-keyword,
+.md-fences[lang="yml"] .cm-keyword {
+    color: var(--code-number-color) !important;
+}
+
+.md-fences[lang="bash"] .cm-attribute,
+.md-fences[lang="sh"] .cm-attribute,
+.md-fences[lang="shell"] .cm-attribute,
+.md-fences[lang="zsh"] .cm-attribute {
+    color: var(--code-string-color) !important;
+}
+
+.md-fences[lang="diff"] .cm-error.cm-positive {
+    color: var(--code-string-color) !important;
+}
+
+.md-fences[lang="diff"] .cm-error.cm-negative {
+    color: var(--code-selector-color) !important;
+}
+
 /* Math */
 .md-inline-math,
 .md-inline-math .MathJax,
@@ -676,10 +743,13 @@ pre.md-fences[lang]:not([lang=""])::before {
     font-family: var(--font-ui) !important;
 }
 
-/* Source Code Mode: 100% monospace 12px, right hairline gutter, Shiki colors */
+/* Source Code Mode: 100% monospace 12px, right hairline gutter, Shiki colors
+ * Note: Typora attaches .cm-s-typora-default (not .cm-s-inner) to #typora-source. */
 #typora-source,
 #typora-source .CodeMirror,
 #typora-source .CodeMirror pre,
+#typora-source .cm-s-typora-default,
+#typora-source .cm-s-typora-default span,
 #typora-source .cm-s-inner,
 #typora-source .cm-s-inner span {
     font-family: var(--font-mono) !important;
@@ -712,10 +782,18 @@ pre.md-fences[lang]:not([lang=""])::before {
     border-left: 1.5px solid var(--heading-color) !important;
 }
 
+#typora-source .cm-s-typora-default,
 #typora-source .cm-s-inner {
     color: var(--code-text-color) !important;
 }
 
+#typora-source .cm-s-typora-default .cm-header,
+#typora-source .cm-s-typora-default .cm-header-1,
+#typora-source .cm-s-typora-default .cm-header-2,
+#typora-source .cm-s-typora-default .cm-header-3,
+#typora-source .cm-s-typora-default .cm-header-4,
+#typora-source .cm-s-typora-default .cm-header-5,
+#typora-source .cm-s-typora-default .cm-header-6,
 #typora-source .cm-s-inner .cm-header,
 #typora-source .cm-s-inner .cm-header-1,
 #typora-source .cm-s-inner .cm-header-2,
@@ -728,42 +806,67 @@ pre.md-fences[lang]:not([lang=""])::before {
     font-size: 1em !important;
 }
 
+#typora-source .cm-s-typora-default .cm-comment,
+#typora-source .cm-s-typora-default .cm-meta,
 #typora-source .cm-s-inner .cm-comment,
 #typora-source .cm-s-inner .cm-meta {
     color: var(--code-muted-color) !important;
+    font-style: normal;
 }
 
+#typora-source .cm-s-typora-default .cm-keyword,
 #typora-source .cm-s-inner .cm-keyword {
     color: var(--code-keyword-color) !important;
 }
 
+#typora-source .cm-s-typora-default .cm-def,
+#typora-source .cm-s-typora-default .cm-builtin,
+#typora-source .cm-s-typora-default .cm-variable-2,
 #typora-source .cm-s-inner .cm-def,
 #typora-source .cm-s-inner .cm-builtin,
 #typora-source .cm-s-inner .cm-variable-2 {
     color: var(--code-function-color) !important;
 }
 
+#typora-source .cm-s-typora-default .cm-string,
+#typora-source .cm-s-typora-default .cm-string-2,
+#typora-source .cm-s-typora-default .cm-link,
+#typora-source .cm-s-typora-default .cm-positive,
 #typora-source .cm-s-inner .cm-string,
 #typora-source .cm-s-inner .cm-string-2,
-#typora-source .cm-s-inner .cm-link {
+#typora-source .cm-s-inner .cm-link,
+#typora-source .cm-s-inner .cm-positive {
     color: var(--code-string-color) !important;
+    text-decoration: none !important;
 }
 
+#typora-source .cm-s-typora-default .cm-number,
+#typora-source .cm-s-typora-default .cm-url,
+#typora-source .cm-s-typora-default .cm-atom,
 #typora-source .cm-s-inner .cm-number,
 #typora-source .cm-s-inner .cm-url,
 #typora-source .cm-s-inner .cm-atom {
     color: var(--code-number-color) !important;
+    font-style: normal !important;
+    text-decoration: none !important;
 }
 
+#typora-source .cm-s-typora-default .cm-type,
+#typora-source .cm-s-typora-default .cm-variable-3,
 #typora-source .cm-s-inner .cm-type,
 #typora-source .cm-s-inner .cm-variable-3 {
     color: var(--code-type-color) !important;
 }
 
+#typora-source .cm-s-typora-default .cm-parameter,
 #typora-source .cm-s-inner .cm-parameter {
     color: var(--code-param-color) !important;
 }
 
+#typora-source .cm-s-typora-default .cm-property,
+#typora-source .cm-s-typora-default .cm-string.cm-property,
+#typora-source .cm-s-typora-default .cm-attribute,
+#typora-source .cm-s-typora-default .cm-tag,
 #typora-source .cm-s-inner .cm-property,
 #typora-source .cm-s-inner .cm-string.cm-property,
 #typora-source .cm-s-inner .cm-attribute,
@@ -771,17 +874,25 @@ pre.md-fences[lang]:not([lang=""])::before {
     color: var(--code-property-color) !important;
 }
 
+#typora-source .cm-s-typora-default .cm-qualifier,
+#typora-source .cm-s-typora-default .cm-negative,
 #typora-source .cm-s-inner .cm-qualifier,
 #typora-source .cm-s-inner .cm-negative {
     color: var(--code-selector-color) !important;
 }
 
+#typora-source .cm-s-typora-default .cm-operator,
+#typora-source .cm-s-typora-default .cm-bracket,
+#typora-source .cm-s-typora-default .cm-punctuation,
 #typora-source .cm-s-inner .cm-operator,
 #typora-source .cm-s-inner .cm-bracket,
 #typora-source .cm-s-inner .cm-punctuation {
     color: var(--code-punct-color) !important;
 }
 
+#typora-source .cm-s-typora-default .cm-variable,
+#typora-source .cm-s-typora-default .cm-code,
+#typora-source .cm-s-typora-default .cm-quote,
 #typora-source .cm-s-inner .cm-variable {
     color: var(--code-text-color) !important;
 }
