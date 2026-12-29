@@ -12,30 +12,20 @@ body {
   --claude-accent: #d97757;
   --claude-accent-hover: #bf6243;
   --claude-accent-soft: rgba(217, 119, 87, 0.14);
-  --claude-font-text: "Anthropic Serif Web Text", Georgia, "Times New Roman", "Noto Serif SC", serif;
+  /*
+   * Fonts are selected in Settings -> Appearance. Consume Obsidian's
+   * computed font variables so the snippet follows those choices and never
+   * overrides them (including custom fields or per-vault settings).
+   */
+  --claude-font-text: var(--font-text);
   --claude-font-heading: var(--claude-font-text);
-  --claude-font-interface: var(--claude-font-text);
-  --claude-font-mono: "Anthropic Mono Variable", "Noto Serif SC", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --claude-font-interface: var(--font-interface);
+  /* Keep the theme's CJK serif fallback after Obsidian's monospace choices. */
+  --claude-font-mono: var(--font-monospace), "Noto Serif SC";
   --claude-font-code: var(--claude-font-mono);
   --claude-heading-numeric-variant: oldstyle-nums proportional-nums;
   --claude-heading-font-features: "onum" 1, "lnum" 0;
   --claude-content-line-height: 1.65;
-  --font-interface-theme: var(--claude-font-interface);
-  --font-interface: var(--claude-font-interface);
-  --font-text-theme: var(--claude-font-text);
-  --font-editor-theme: var(--claude-font-text);
-  --font-editor: var(--claude-font-text);
-  --font-monospace-theme: var(--claude-font-code);
-  --font-monospace: var(--claude-font-code);
-  /*
-   * Obsidian writes Appearance font choices as inline --font-*-override
-   * variables on <body>, which take precedence over *-theme variables.
-   * Override them here so the snippet's font stack always takes effect.
-   */
-  --font-interface-override: var(--claude-font-interface) !important;
-  --font-text-override: var(--claude-font-text) !important;
-  --font-print-override: var(--claude-font-text) !important;
-  --font-monospace-override: var(--claude-font-code) !important;
   --h1-size: 1.58em;
   --h2-size: 1.29em;
   --h3-size: 1.15em;
