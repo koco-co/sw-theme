@@ -40,3 +40,11 @@ sw-theme/
 ```
 
 脚本会把 `Claude for Minimal.css` 复制到 vault 的 `.obsidian/snippets/`。随后在 `Settings -> Appearance -> CSS snippets` 刷新并启用 `Claude for Minimal`；安装字体后需完全重启 Obsidian。省略 vault 路径时，脚本会读取 `OBSIDIAN_VAULT` 或在当前 vault 目录内自动探测；未指定 `--with-fonts` 或 `--no-fonts` 时会交互询问。Windows 下脚本不自动安装字体，会打印需要手动安装的字体列表。
+
+## 校验
+
+```bash
+./scripts/check.sh
+```
+
+脚本会执行 shell 语法检查、临时目录安装冒烟测试、CSS 大括号与禁用旧 token 扫描、`@import` 与字体资源路径验证，以及 `DESIGN.md` 与 Typora / Obsidian CSS 变量的自动对齐校验。GitHub Actions（`.github/workflows/check.yml`）在每次 `push` 与 `pull_request` 时会自动运行同一套校验。
