@@ -1,23 +1,23 @@
 # sw-theme Design Specification
 
 > 本文件是 `sw-theme` 仓库的唯一公共设计规范（Single Source of Truth）。  
-> 视觉基准：Claude.ai 文档预览（渲染态 + 源码态）。  
-> 所有客户端主题（Typora、Obsidian 及后续新增平台）在配色、字体、排版节奏、Markdown 组件、源码视图与外部 UI 上均应以本文档为准。
+> 视觉基准：Claude.ai 右侧 **Artifact / Markdown 文档预览面板**（Light 模式，`SHOWCASE.md` 渲染态 + 源码态 + 面板外壳）。  
+> 所有客户端主题（Typora、Obsidian 及后续新增平台）在配色、字体、排版节奏、Markdown 组件、源码视图与外壳 UI 上均应以本文档为准。
 
 ---
 
 ## 1. 设计原则
 
 1. **文档优先，界面退后（Editorial Quietness）**
-   - 浅色模式以纯白画布与极浅中性灰层级为主，不引入暖米白底色或高饱和品牌强调色，避免 UI 与内容争抢注意力。
-2. **内外语义分离（Serif Prose vs. Sans Chrome）**
-   - **文档内部**（正文、标题、表格、引用）：使用偏纤细的衬线体（西文衬线 + 中文宋体），呈现出版物级阅读质感。
-   - **文档外部**（侧边栏、标签页、面包屑、工具栏、弹窗、菜单、状态栏）：使用干净的无衬线体（西文无衬线 + 系统黑体），保证小字号下的高可扫读性。
-   - **代码语境**（行内代码、代码块、行号槽、Markdown 代码围栏）：使用等宽字体，中文回退衬线宋体以保持与上下文基线和谐。
+   - 浅色模式以纯白画布（`#ffffff`）与低透明度中性灰层级（`#fafafa` / `#f2f2f2` / `#e6e6e6`）为主，外壳采用 `1px` 细线（`#ebebeb`）分隔，不引入暖米白底色或高饱和品牌强调色。
+2. **内外语义分离（Serif Prose vs. Sans Chrome vs. Mono Source）**
+   - **预览态文档内部**（正文、标题、表格、引用）：使用偏纤细的衬线体（西文衬线 + 中文宋体）。
+   - **外壳 UI**（侧边栏、标签页、工具栏、面包屑、弹窗、菜单、状态栏、Properties/Frontmatter、代码块语言标签、Mermaid 标签）：使用干净的无衬线体（西文无衬线 + 系统黑体）。
+   - **代码与源码语境**（行内代码、代码块、源码视图全文与行号槽）：统一使用等宽字体，中文回退衬线宋体以保持基线和谐。
 3. **克制的层级（Hairline & Subtle Weight）**
-   - 优先通过字号微调、半粗字重（`500`–`600`）、细灰分割线（`1px`）与留白建立秩序，避免粗重字重（`700`+）、厚边框、斑马纹和重阴影。
+   - 标题与强调统一使用半粗字重（`600`），通过紧凑字号梯度（H1 `22px` → H6 `14px`）、细灰水平分割线（表头 `#d0d0d0`、行间 `#ebebeb`）与留白建立秩序；引用块去底色仅留左侧 `4px` 竖条，Frontmatter 去卡片边框仅留键值留白。
 4. **结构一致，色板可换（Token-Driven Variants）**
-   - 浅色（Light）、灰蓝（Grey）、深色（Dark）三类主题共享同一套布局、字号、字重、圆角、间距和组件规则，仅通过变量层切换色彩语义。
+   - 浅色（Light）严格 1:1 复刻 Claude.ai 实测值；灰蓝（Grey）与深色（Dark）保留各自底色氛围，同步同一套布局、字号、字重、圆角、间距、组件规则及抬升后的多色 Shiki 语法色阶。
 
 ---
 
@@ -27,34 +27,35 @@
 
 | 语义角色 | CSS Token（Typora / Obsidian） | 字体栈（按优先级） | 用途 |
 | --- | --- | --- | --- |
-| 正文与标题 | `--font-body` / `--claude-font-text` | `"Anthropic Serif Web", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif` | 文档正文、H1–H6、表格、引用、源码态正文 |
-| 外部 UI | `--font-ui` / `--claude-font-interface` | `"Anthropic Sans Web", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` | 侧边栏、标签页、顶栏/面包屑、按钮、弹窗、菜单、状态栏、代码块语言标签、Properties 标题与键名 |
-| 等宽代码 | `--font-mono` / `--claude-font-code` | `"Anthropic Mono Web", "Anthropic Mono Variable", Menlo, Monaco, "SF Mono", Consolas, "Songti SC", "Noto Serif SC", monospace` | 行内代码、代码块、源码态围栏与行号槽、Frontmatter / Properties 值 |
+| 正文与标题 | `--font-body` / `--claude-font-text` | `"Anthropic Serif Web", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif` | 预览态文档正文、H1–H6、表格、引用 |
+| 外部 UI | `--font-ui` / `--claude-font-interface` | `"Anthropic Sans Web", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` | 侧边栏、标签页、顶栏/工具栏、按钮、弹窗、菜单、状态栏、Properties/Frontmatter、代码块语言标签、Mermaid 节点文字 |
+| 等宽代码 | `--font-mono` / `--claude-font-code` | `"Anthropic Mono Web", "Anthropic Mono Variable", Menlo, Monaco, "SF Mono", Consolas, "Songti SC", "Noto Serif SC", monospace` | 行内代码、代码块、源码视图全文与行号槽 |
 
 > **约束**：
-> - 中文正文优先 `Songti SC`（macOS 预装，笔画偏纤细，最接近基准效果），以 `Noto Serif SC` 兜底（由安装脚本分发），保证跨平台可用性。
-> - Obsidian snippet 直接声明并强制应用以上字体栈，确保任意 Vault 开箱即用；**禁止**将侧边栏、标签页、面包屑等外部 UI 误指向标题/正文字体。
-> - 代码内中文回退 `"Songti SC", "Noto Serif SC"`，保证 `"报告.pdf"`、`` `入.pdf 出.pdf` `` 等中英混排视觉协调。
+> - 中文正文优先 `Songti SC`（macOS 预装，与 Claude 实测 `--font-cjk-serif-sc` 顺序一致），以 `Noto Serif SC` 兜底（由安装脚本分发）。
+> - Obsidian snippet 直接声明并强制应用以上字体栈，确保任意 Vault 开箱即用；**禁止**将侧边栏、标签页、面包屑、工具栏等外壳 UI 误指向衬线体。
+> - 代码与源码内中文回退 `"Songti SC", "Noto Serif SC"`，保证 `"报告.pdf"`、`` `入.pdf 出.pdf` `` 等中英混排协调。
 
 ### 2.2 字号、字重与行高层级
 
-基准正文字号：Typora `15.5px`（`html`），Obsidian 跟随默认 `15px`（`baseFontSize`）。
+基准正文字号：Typora 与 Obsidian 均对齐 Claude Artifact 实测 `15px`（`--cds-font-size-prose: 0.9375rem`，行高 `1.65rem` = `26.4px` → `1.76`）。
 
-| 元素 | 字号 | 字重 | 行高 | 上间距 | 下间距 | 其他 |
+| 元素 | 字号（15px 基准） | 字重 | 行高 | 上间距 | 下间距 | 其他 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 正文（Body / `p`） | `1em` | `400` | `1.68` | `0.72em` | `0.72em` | `letter-spacing: 0` |
-| H1 / 文档内标题 | `1.52em` | `600` | `1.28` | `0.4rem`–`1.35em` | `0.6em`–`0.65em` | 禁止 `oldstyle-nums` |
-| H2 | `1.24em` | `600` | `1.34` | `1.55em`–`1.6em` | `0.55em` | 等高数字 |
-| H3 | `1.12em` | `600` | `1.38` | `1.35em` | `0.45em` | 等高数字 |
-| H4 | `1.04em` | `600` | `1.42` | `1.2em`–`1.5em` | `0.4em`–`0.55em` | 等高数字 |
-| H5 | `1em` | `600` | `1.45` | `1.5em` | `0.55em` | 禁用 `small-caps` |
-| H6 | `0.96em` | `600` | `1.45` | `1.5em` | `0.55em` | 次要灰文字，禁用 `small-caps` |
-| 加粗（`strong` / `b`） | 继承 | `600` | 继承 | — | — | 使用标题主色（`#141413`） |
-| 表格（`th` / `td`） | `0.94em` | `500` / `400` | `1.5` / `1.58` | — | — | 衬线体，等高数字 |
-| 行内代码（Inline Code） | `0.875em` | `400` | 继承 | — | — | 不加粗、不染红 |
-| 代码块（Code Block） | `0.875em` | `400` | `1.62` | `1rem` | `1.2rem` | — |
-| 代码块语言标签 | `0.75rem` | `400` | `1.2` | — | — | 无衬线 UI 字体 |
-| 源码态正文 | `0.94rem`–`0.96em` | `400` | `1.65` | — | — | 行号槽 `0.8em` |
+| 正文（Body / `p`） | `1em`（`15px`） | `400` | `1.76` | `0.75em` | `0.75em` | `letter-spacing: 0` |
+| H1 | `1.467em`（`22px`） | `600` | `1.2` | `1.15em` | `0.3em` | 禁止 `oldstyle-nums` |
+| H2 | `1.2em`（`18px`） | `600` | `1.47` | `1.2em` | `0.3em` | 等高数字 |
+| H3 | `1.067em`（`16px`） | `600` | `1.5` | `0.95em` | `0.25em` | 等高数字 |
+| H4 | `1.067em`（`16px`） | `600` | `1.5` | `0.95em` | `0.25em` | 等高数字 |
+| H5 | `0.933em`（`14px`） | `600` | `1.43` | `0.9em` | `0.2em` | 禁用 `small-caps` |
+| H6 | `0.933em`（`14px`） | `600` | `1.43` | `0.9em` | `0.2em` | 次要灰文字（`#666666`），禁用 `small-caps` |
+| 加粗（`strong` / `b`） | 继承 | `600` | 继承 | — | — | 使用标题主色（`#191919`） |
+| 表格（`th` / `td`） | `0.933em`（`14px`） | `600` / `400` | `1.7` | — | — | 衬线体，等高数字 |
+| 行内代码（Inline Code） | `0.9em` | `400` | `1.2` | — | — | 不加粗、不染红 |
+| 代码块（Code Block） | `0.933em`（`14px`） | `400` | `1.625` | `0.75rem` | `0.75rem` | — |
+| 代码块语言标签 | `0.75rem`（`12px`） | `400` | `1.2` | — | — | 无衬线 UI 字体 |
+| 脚注（Footnotes） | `0.875em` | `400` | `1.65` | — | — | 次要灰文字（`#666666`） |
+| 源码态全文 | `0.8em`（`12px`） | `400` | `1.833`（`22px`） | — | — | 全等宽，行号槽 `12px` |
 
 **数字排版约束**：正文、标题、表格统一使用 `font-variant-numeric: lining-nums tabular-nums;`（`font-feature-settings: "lnum" 1, "onum" 0;`），严禁开启 `oldstyle-nums`。
 
@@ -62,31 +63,35 @@
 
 ## 3. 色彩系统（Color Palette）
 
-### 3.1 浅色模式（Light — 基准方案）
+### 3.1 浅色模式（Light — Claude.ai Artifact 实测基准）
 
 | 语义 | 色值 | 说明 / 用途 |
 | --- | --- | --- |
-| 画布主背景 | `#ffffff` | 文档编辑区、阅读区、侧边栏主背景 |
-| 窗口 / 顶栏底色 | `#fafafa` | 标签栏、窗口顶栏、功能栏（Ribbon）、引用/Properties 极浅背景 |
-| 标题主色 / 强文字 | `#141413` | H1–H6、加粗文本、选中导航文字、表头、链接主色 |
-| 正文主色 | `#1f1f1f` | 正文、表格内容、行内代码与代码块普通文本 |
-| 次要文字 | `#525252`（Obsidian）/ `#6b6b6b`（Typora） | 引用文字、图标、次级控件、H6 |
-| 弱化文字 | `#8c8c8c` | 源码标记、辅助说明、Properties 标题 |
-| 代码语言标签 | `#737373` | 代码块左上角语言提示（如 `bash`） |
-| 细边框 / 分割线 | `#e5e5e5` | 侧栏分割线、代码块边框、表格水平线、Properties 边框、顶栏底线 |
-| 强边框 | `#d4d4d4` | 引用左竖条、控件焦点边框、悬停态强调边框 |
-| 悬停底色 | `#f4f4f4` | 列表项、按钮、导航项悬停 |
-| 导航选中底色 | `#ededed` | 侧边栏当前文件圆角条背景（无橙色边框/左竖条） |
-| 源码当前行高亮 | `#f2f2f2` | 源码视图激活行整行浅灰底色 |
+| 画布主背景 | `#ffffff` | 文档编辑区、阅读区、代码块与面板主背景（`--cds-surface-1`） |
+| 侧边栏底色 | `#fafafa` | 左侧边栏底色（`--cds-surface-sidebar`） |
+| 顶栏 / 工具栏底色 | `#ffffff` | 标签栏、工具栏、窗口顶栏、功能栏底色（`--cds-page-bg`） |
+| 标题主色 / 强文字 | `#191919` | H1–H5、加粗文本、表头、链接主色（`--cds-text-primary: #000000e6`） |
+| 正文主色 | `#191919` | 正文、表格内容、行内代码文字（`--cds-text-primary`） |
+| 次要文字 | `#666666` | 引用文字、H6、脚注、Frontmatter 键名、行号、次级控件（`--cds-text-secondary: #0009`） |
+| 弱化文字 | `#878787` | 辅助说明、占位符、图标（`--cds-neutral-400`） |
+| 代码语言标签 | `#666666` | 代码块左上角语言提示（如 `bash`） |
+| 细边框 / 分割线 | `#ebebeb` | 面板分割线、代码块边框、表格数据行底线、源码行号右竖线、`hr`（`--cds-border: #00000014`） |
+| 强边框 / 表头底线 | `#d0d0d0` | 表格 `th` 底线、焦点边框、悬停态强调边框 |
+| 悬停底色 | `#f2f2f2` | 列表项、按钮、导航项悬停、复制按钮底色（`--cds-fill-ghost-hover: #0000000d`） |
+| 导航选中底色 | `#e6e6e6` | 侧边栏当前文件圆角条、分段切换轨道（`--cds-fill-ghost-selected: #0000001a`） |
+| 源码当前行高亮 | `#f2f2f2` | 源码视图激活/悬停行整行底色 |
 | 行内代码底色 | `#f2f2f2` | 行内代码芯片背景（无边框） |
-| 中性强调色 | `#404040` | 复选框、焦点态、偏好设置高亮（禁用橙红） |
-| 文本选区 | `rgba(0, 0, 0, 0.10)` | 克制的中性灰选区 |
-| 链接下划线 | `rgba(0, 0, 0, 0.30)` | 悬停时过渡为 `currentColor` |
+| 引用左竖条 | `#e6e6e6` | 引用块左侧 `4px` 竖条（`border-neutral-800/10`） |
+| 中性强调色 | `#191919` | 焦点态、偏好设置高亮（无橙红品牌强调） |
+| 文本选区 | `rgba(0, 0, 0, 0.10)` | 中性灰选区 |
+| 链接下划线 | `rgba(25, 25, 25, 0.40)` | 悬停时过渡为 `currentColor` |
 | 表格行悬停 | `rgba(0, 0, 0, 0.02)` | 极轻微悬停提示 |
+| 任务勾选框 | `#d1d1d1` | 未勾选边框与已勾选填充色（实测 disabled 复选框） |
+| Mermaid 节点底色 | `#f0f0f0` | 流程图节点填充背景 |
 
 ### 3.2 灰蓝与深色变体（Grey / Dark）
 
-变体主题**保留各自底色氛围**，但同步遵循中性化强调色（无橙红）与一致的结构规范。
+变体主题**保留各自底色氛围**，同步结构、组件规则与多色语法色阶。
 
 | 语义 | Typora Grey | Typora Dark | Obsidian Dark |
 | --- | --- | --- | --- |
@@ -104,16 +109,23 @@
 | 代码块边框 | `#5d6670` | `#332b25` | `rgba(222, 220, 209, 0.14)` |
 | 源码当前行高亮 | `rgba(255, 255, 255, 0.06)` | `rgba(255, 255, 255, 0.06)` | `rgba(255, 255, 255, 0.06)` |
 
-### 3.3 语法高亮与源码标题色
+### 3.3 语法高亮与源码着色（Shiki 多色色阶）
 
-| Token 类别 | 浅色模式 | 灰蓝 / 深色模式 | 说明 |
+| Token 类别 | 浅色模式（实测） | 灰蓝 / 深色模式 | 说明 |
 | --- | --- | --- | --- |
-| 源码态标题（`#`–`######`） | `#7c3aed` | `#c4b5fd` | 仅在源码模式启用；预览/Live Preview 保持主标题色 |
-| 源码行号槽 | `#9ca3af` | `#8c95a0` / `#7c7268` / `#7c7d75` | 弱化辅助色，等宽数字 |
-| 注释 / Meta | `#6e7781` | `#9aa5b1` / `#9f8f81` / `#9a9c92` | — |
-| 命令 / 关键字 / 内建 / 数字 / 标签 | `#0550ae` | `#93c5fd` | 如 `pip`、`python3` |
-| 字符串 / 正则 / 字符 | `#116329` | `#86efac` | 如 `'markitdown[...]'`、`"报告.pdf"` |
-| 变量 / 操作符 / 括号 / 普通代码 | `#1f1f1f` | 跟随 `--code-text-color` | 保持中性深/浅色 |
+| 默认代码文字 | `#14181f` | `#e2e7ec` / `#e8dfd5` / `#eceae4` | 无语言纯文本、普通变量 |
+| 标点 / 操作符 / 括号 | `#2b303b` | `#cbd5e1` / `#cbbdb0` / `#cfcdc4` | `{}`、`@`、`:`、`- ` |
+| 注释 / Meta | `#6e7687` | `#9aa5b1` / `#9f8f81` / `#9a9c92` | `# ...`、`/* ... */`、`<!-- ... -->` |
+| 源码态标题（`#`–`######`） | `#8100c2` | `#d8b4fe` | 仅在源码模式启用，整行紫罗兰 |
+| 关键字 / CSS 单位 | `#8100c2` | `#d8b4fe` | `from`、`interface`、`const`、`for`、`if` |
+| 函数 / 命令 / 内建 | `#0051c2` | `#93c5fd` | `pip`、`python3`、`dataclass`、`verify_assets` |
+| 字符串 / 正则 / Diff `+` / 链接文本 / YAML 值 | `#008000` | `#86efac` | `"..."`、`'...'`、`+ --claude-...`、`[x]` |
+| 数字 / 布尔 / 常量 / URL / 转义 | `#008080` | `#5eead4` | `True`、`1.68`、`#e5e5e5`、`./DESIGN.md`、`\*` |
+| 类型 / 类名 | `#b34a00` | `#fdba74` | `ThemeVariant`、`ThemeToken`、`str`、`list` |
+| 参数 | `#b84f05` | `#fcd34d` | `frozen`、`token` |
+| 属性 / JSON 键 / YAML 键 / 标签 | `#b80a18` | `#fca5a5` | `title`、`role`、`"theme"`、`border`、`pre` |
+| CSS 类选择器 / Diff `-` | `#bd0f1e` | `#fda4af` | `.md-fences`、`- --claude-...` |
+| 源码行号槽 | `#666666` | `#8c95a0` / `#7c7268` / `#7c7d75` | 右对齐，右侧 `1px` 细竖线 |
 
 ---
 
@@ -121,27 +133,28 @@
 
 ### 4.1 版心宽度（Typora `#write`）
 
+对齐 Claude Artifact `max-w-3xl`（`768px`）与 `px-11`（`44px`），正文内容区宽 `680px`。
+
 | 视口 | 最大宽度 | 内边距 |
 | --- | --- | --- |
-| ≤ `768px` | `100%` | `24px 20px 84px` |
-| 默认 | `760px` | `36px 32px 104px` |
-| ≥ `1400px` | `800px` | `36px 32px 104px` |
-| ≥ `1800px` | `840px` | `36px 32px 104px` |
+| ≤ `768px` | `100%` | `16px 24px 84px` |
+| 默认 | `768px` | `24px 44px 104px` |
+| ≥ `1400px` | `768px` | `24px 44px 104px` |
 
 ### 4.2 圆角刻度
 
 | 层级 | 圆角值 | 用途 |
 | --- | --- | --- |
-| `xs` | `5px` | 行内代码芯片、标签 Pill |
-| `sm` | `7px` | 侧边栏选中项、标签页、输入框、按钮、Callout |
-| `md` | `10px` | 代码块、Frontmatter / Properties 卡片、TOC、弹窗、Quick Open |
+| `xs` | `4px` | 行内代码芯片、任务复选框、标签 Pill |
+| `sm` | `8px` | 侧边栏选中项、标签页、分段切换、输入框、按钮、Tooltip |
+| `md` | `12px` | 代码块、Mermaid 卡片、TOC、弹窗、Quick Open |
 | `lg` | `12px` | 大型浮层或扩展卡片 |
-| 引用块 | `0 8px 8px 0` | 右侧圆角，左侧与 `3px` 竖条齐平 |
+| 引用块 | `0` | 无底色、无圆角，仅左侧 `4px` 竖条 |
 
 ### 4.3 动效与滚动条
 
 - 交互过渡：`140ms ease`；在 `prefers-reduced-motion: reduce` 下收敛为 `1ms linear`。
-- 滚动条：细条（`8px`），透明轨道，半透明中性灰滑块。
+- 滚动条：细条（`8px`，`scrollbar-width: thin`），透明轨道，中性灰滑块（浅色 `rgba(31, 30, 29, 0.35)`）。
 
 ---
 
@@ -149,44 +162,51 @@
 
 ### 5.1 标题与强调
 
-- 标题保持克制的字号梯度（H1 `1.52em` / H2 `1.24em` / H3 `1.12em`），字重统一 `600`。
-- 加粗（`strong` / `b`）使用 `600` 半粗与标题主色，不使用 `700`+ 的厚重渲染。
-- 链接保持中性主色，搭配细下划线（`1px`、`text-underline-offset: 0.2em`、`rgba(0, 0, 0, 0.30)`），悬停加深至 `currentColor`。
+- 标题保持紧凑梯度（H1 `22px` / H2 `18px` / H3–H4 `16px` / H5–H6 `14px`），字重统一 `600`。
+- 加粗（`strong` / `b`）使用 `600` 半粗与标题主色（`#191919`）。
+- 链接保持正文主色 `#191919`，细下划线（`1px`、`text-underline-offset: 2px`、`rgba(25, 25, 25, 0.40)`），悬停过渡至 `currentColor`。
+- 删除线（`del` / `s`）文字与划线均使用次要灰（`#666666`）。
+- 脚注区域（`.footnotes` / `section.footnotes`）弱化为 `0.875em`、次要灰 `#666666`。
 
-### 5.2 列表与引用
+### 5.2 列表、任务列表与引用
 
-- 无序/有序列表左缩进 `1.5rem`，单项垂直间距 `0.28em`–`0.3em`，列表标记色与主标题一致。
-- 嵌套列表垂直外边距收紧至 `0.25em 0`。
-- 引用块（`blockquote`）：左侧 `3px` 中性灰竖条 + 极浅底色（浅色 `#fafafa`）+ 右侧 `8px` 圆角 + `0.55rem 1rem` 内边距，文字取次要灰。
+- 无序/有序列表左缩进 `2em`（`flex` 垂直节奏间距 `0.25em`），有序列表三级嵌套依次为数字 / 小写字母 / 小写罗马。
+- 任务列表复选框：`14px × 14px` 圆角方形（`4px` 圆角），未勾选 `1px solid #d1d1d1` 透明底，已勾选 `#d1d1d1` 填底 + 白色对勾（浅色实测）；已勾选项正文保持正常文字色，不添加删除线。
+- 引用块（`blockquote`）：左侧 `4px solid #e6e6e6`（`border-neutral-800/10`）、**无背景色、无圆角**、左缩进 `0.5em`、内边距 `0 0 0 1em`，文字取次要灰 `#666666`。
 
 ### 5.3 行内代码（Inline Code）
 
-- **禁止**使用红色/橙棕色文字，**禁止**使用药丸全圆角（`999px`）与重边框。
-- 统一采用浅灰底色（`#f2f2f2`）+ 深炭色文字（`#1f1f1f`）+ `5px` 圆角 + `0.1em 0.36em` 内边距 + `0.875em` 字号。
+- 统一采用 `#f2f2f2` 浅灰底 + `#191919` 深炭字 + `4px` 圆角 + `1px 4px` 内边距 + `0.9em` 字号 + 无边框。
 - 仅在阅读态与 Live Preview 中显示背景芯片；**源码模式（非 Live Preview）**下保持无背景纯等宽文本。
 
 ### 5.4 代码块（Fenced Code Block）
 
-- 容器：纯白底（浅色 `#ffffff`）+ `1px solid #e5e5e5` 细边框 + `10px` 圆角 + 无阴影，外边距 `1rem 0 1.2rem`。
-- 内边距：`0.95rem 1.1rem`（Typora 带 `lang` 属性时 `padding-top: 2.05rem`，左上角 `top: 0.6rem; left: 1.1rem` 显示无衬线弱化语言标签）。
-- 嵌套重置：代码块内的 `code` / `pre` 必须清零 `background`、`border`、`padding` 与 `margin`，防止叠加行内代码芯片样式或产生多余空行。
-- Obsidian CM6 Live Preview 通过 `.HyperMD-codeblock` 逐行绘制 `border-inline`，仅在 `.HyperMD-codeblock-begin` / `.HyperMD-codeblock-end` 绘制上下边框与圆角，避免行间出现横线。
+- 容器：纯白底（浅色 `#ffffff`）+ `1px solid #ebebeb` 细边框 + `12px` 圆角 + 无阴影，外边距 `0.75rem 0`。
+- 内边距：`14px`（带 `lang` 标签时头部 `14px 14px 0`，Typora `padding-top: 34px`，左上角 `top: 10px; left: 14px` 显示 `12px` 无衬线次要灰语言标签）。
+- 嵌套重置：代码块内的 `code` / `pre` 必须清零 `background`、`border`、`padding` 与 `margin`。
+- Obsidian CM6 Live Preview 通过 `.HyperMD-codeblock` 逐行绘制 `border-inline`，仅在 `.HyperMD-codeblock-begin` / `.HyperMD-codeblock-end` 绘制上下边框与 `12px` 圆角。
 
 ### 5.5 表格（Table）
 
-- 宽度 `100%`，`border-collapse: collapse`，背景完全透明。
-- **仅保留水平细分割线**：表头下方与每一行（含末行）下方绘制 `1px solid #e5e5e5`；**去掉**表头上方粗线、所有竖向边框与斑马纹。
-- 表头 `th`：`font-weight: 500`、左对齐、底部对齐、`padding: 10px 18px 10px 0`。
-- 单元格 `td`：`font-weight: 400`、左对齐、顶部对齐、`padding: 11px 18px 11px 0`；末列 `padding-right: 0`。
+- 宽度 `100%`，`border-collapse: collapse`，背景透明，字号 `0.933em`（`14px`），行高 `1.7`。
+- **仅保留水平细分割线**：表头下方 `1px solid #d0d0d0`（强 hairline），数据行下方 `1px solid #ebebeb`（细 hairline）；**无顶线、无竖线、无斑马纹**。
+- 表头 `th`：`font-weight: 600`、顶部对齐、`padding: 8px 16px 8px 0`；单元格 `td`：`font-weight: 400`、顶部对齐、`padding: 8px 16px 8px 0`；末列 `padding-right: 0`。
+- 不得对 `th`/`td` 使用 `text-align: left !important`，以免破坏 `:---:` / `---:` 对齐语义。
 
 ### 5.6 分割线与 Frontmatter / Properties
 
-- `hr`：`1px` 实线，`#e5e5e5`，上下外边距 `26px`。
-- Frontmatter（Typora `pre.md-meta-block`）与 Properties（Obsidian `.metadata-container`）：统一为与代码块语言一致的极简卡片——`#fafafa` 底色、`1px solid #e5e5e5` 边框、`10px` 圆角、无虚线、无噪点纹理、无毛玻璃、无阴影。
+- `hr`：`1px` 实线，`#ebebeb`，上下外边距 `16px`，左右微缩 `6px`。
+- Frontmatter（Typora `pre.md-meta-block`）与 Properties（Obsidian `.metadata-container`）：对齐 Claude 无框设计——**无背景、无边框、无圆角、无阴影**；Obsidian 以两列键值形式呈现（左列无衬线 `12px` 次要灰首字母大写键名，右列无衬线 `14px`–`15px` 正文色值，标签去芯片背景）。
 
-### 5.7 Callout（Obsidian）
+### 5.7 Callout（Obsidian）与不支持标签
 
-- 使用极浅底色（`--claude-quote-bg`）+ 细灰外框（`--claude-border`）+ 左侧 `3px` 语义色条，标题采用无衬线 UI 字体 `600` 字重；语义色保持低饱和克制，不铺满渐变大底。
+- Claude.ai 预览页将 `> [!NOTE]` 等 Callout 渲染为普通引用块；Obsidian 中 `.callout` 同步收敛为与 `blockquote` 一致的极简形态：**无底色、无外框、无圆角、左侧 `4px` 中性竖条**，标题保持简洁次要灰/主色。
+- Claude 预览页不支持特殊渲染的标签（`<details>`、`==高亮==`、`<u>`、`<kbd>`、`<sub>`、`<sup>`、`%%注释%%`）不做额外伪造样式，保留客户端原生行为。
+
+### 5.8 Mermaid 流程图
+
+- 外容器：`1px solid #ebebeb` 边框、`12px` 圆角、`#ffffff` 底色、`16px` 内边距。
+- 节点矩形填充 `#f0f0f0`、细边 `#e5e5e5`；连线与箭头使用中性灰 `#b8b8b8`；文字使用 UI 无衬线体。
 
 ---
 
@@ -194,20 +214,21 @@
 
 适用于 Typora `#typora-source` 与 Obsidian `.markdown-source-view.mod-cm6:not(.is-live-preview)`：
 
-- **背景与行号**：画布与主背景一致，左侧行号槽无竖向分割线，文字弱化为 `#9ca3af`（暗色同步弱化）。
+- **全文等宽**：整个源码视图使用 `--font-mono`、`12px`（`0.8em`）、行高 `22px`（`1.833`），与预览态衬线明确区分。
+- **行号槽**：与画布同色（无灰底），右对齐弱化文字（浅色 `#666666`），右侧保留 `1px solid #ebebeb` 细竖线分割。
 - **激活行**：整行铺设柔和中性灰 `#f2f2f2`（暗色 `rgba(255, 255, 255, 0.06)`）。
-- **标题语法**：`#`–`######` 整行使用紫罗兰高亮（浅色 `#7c3aed`，灰蓝/深色 `#c4b5fd`），字号与正文持平、字重 `500`。
-- **字体混排**：普通中英文正文保持衬线体；反引号、代码围栏、行内代码、代码块正文、列表/任务符号使用等宽字体。
-- **代码块与行内代码**：源码态不做卡片边框和芯片背景，仅保留语法高亮（命令蓝 / 字符串绿 / 注释灰）。
+- **标题语法**：`#`–`######` 整行使用紫罗兰高亮（浅色 `#8100c2`，灰蓝/深色 `#d8b4fe`），字号与正文持平、字重 `400`。
+- **语法着色**：YAML 键红 `#b80a18` / 值绿 `#008000` / 数字青 `#008080`；链接文本绿 `#008000` / URL 青 `#008080`；HTML 注释灰 `#6e7687`；代码块同步 Shiki 多色配色。
+- **无卡片化**：源码态下不做代码块外框、不做行内代码背景芯片。
 
 ---
 
 ## 7. 外部 UI Chrome 规范
 
-- **字体强制**：侧边栏、文件树、标签页、面包屑、菜单、弹窗、状态栏、按钮、表单控件必须使用 `--font-ui`（无衬线体），禁止继承文档衬线体。
-- **侧边栏激活项**：圆角 `7px`、柔和灰底（浅色 `#ededed`）、主色文字（`#141413`）；**禁止**橙色焦点框、外描边（`outline`）或左侧彩色粗竖条。
-- **分割线**：侧边栏与编辑区之间、标签栏与内容区之间使用单一 `1px` 细灰线 `#e5e5e5`。
-- **标签页**：容器背景 `#fafafa`，激活标签页白底 + `1px` 极细边框（`box-shadow: inset 0 0 0 1px`），圆角 `7px`。
+- **字体强制**：侧边栏、文件树、标签页、面包屑、工具栏、菜单、弹窗、状态栏、按钮、表单控件必须使用 `--font-ui`（无衬线体），禁止继承文档衬线体。
+- **底色与分割线**：侧栏 `#fafafa`，顶栏/标签栏/工具栏 `#ffffff`，均以单一 `1px solid #ebebeb` 细线分隔。
+- **侧边栏激活项**：圆角 `8px`、悬停 `#f2f2f2`、选中 `#e6e6e6`、主色文字 `#191919`；**禁止**橙色焦点框、外描边或左侧彩色粗竖条。
+- **标签页与控件**：激活标签页白底 + `1px` 细边（`box-shadow: inset 0 0 0 1px`），圆角 `8px`；分段切换轨道 `#e6e6e6`，滑块 `#ffffff` + 极轻阴影。
 
 ---
 
@@ -217,33 +238,34 @@
 
 ```text
 typora/claude-like/
-├── base.css               # 公共 @font-face、结构、排版、组件与源码视图规则
-├── claude-like.css        # @import "./claude-like/base.css"; + 浅色变量
+├── base.css               # 公共 @font-face、结构、排版、组件、Mermaid 与源码视图规则
+├── claude-like.css        # @import "./claude-like/base.css"; + 浅色变量（Claude 实测）
 ├── claude-like-grey.css   # @import "./claude-like/base.css"; + 灰蓝变量
 └── claude-like-dark.css   # @import "./claude-like/base.css"; + 深色变量
 ```
 
 - `scripts/install-typora.sh` 将三套入口 CSS 安装至 `<THEMES_DIR>/`，并将 `base.css` 与字体安装至 `<THEMES_DIR>/claude-like/` 与 `<THEMES_DIR>/claude-like/fonts/`。
-- `base.css` 内的 `@font-face` 相对路径为 `./fonts/<name>.ttf`（按 CSS 规范相对 `base.css` 自身解析）。
-- 变体文件**只定义** `:root` 变量及少量不可变量化的变体覆盖（如暗色下拉/弹出底色、阴影透明度、`nav-group-item.active` 文字色）；结构或组件规则必须写在 `base.css` 中。
+- `base.css` 内的 `@font-face` 相对路径为 `./fonts/<name>.ttf`。
+- 变体文件**只定义** `:root` 变量；结构与组件规则统一写在 `base.css` 中。
 
 ### 8.2 Obsidian（`obsidian/claude-minimal/`）
 
 - 作为 `Minimal` 主题之上的单文件 CSS snippet：`obsidian/claude-minimal/Claude for Minimal.css`。
-- 必须同时覆盖 `Minimal` 的基础 HSL 变量（`--base-*`、`--accent-*`）与语义变量，防止 `Minimal` 计算出残留的暖色或橙色。
-- 必须显式给 `.nav-file-title` / `.tree-item-self` 设置 `color: var(--nav-item-color)`，避免暗色模式下文字回退为默认黑色。
+- 同时覆盖 `Minimal` 的基础 HSL 变量（`--base-*`、`--accent-*`）与语义变量，避免残留暖色或橙色。
+- 显式给 `.nav-file-title` / `.tree-item-self` 设置 `color: var(--nav-item-color)`，保证暗色模式非激活项可读性。
 
 ---
 
 ## 9. 变更与验收清单
 
-每次修改设计或主题样式后，应按以下条目核对：
-
-- [ ] 浅色模式无暖米白底色、无橙红强调色、无侧栏粗焦点框。
-- [ ] 文档内外字体严格分离（正文/标题衬线，UI 无衬线，代码等宽 + 宋体中文回退）。
-- [ ] 标题与表格使用等高数字（无 `oldstyle-nums`）。
-- [ ] 行内代码为浅灰小圆角底深炭色字，代码块为白底细灰框 + 蓝/绿语法高亮且无嵌套内边距问题。
-- [ ] 表格无顶部粗线、无竖线、无斑马纹，仅保留水平细线。
-- [ ] 源码模式标题紫色、当前行浅灰、行号弱化、行内代码无背景框。
-- [ ] 灰蓝与深色变体可读性正常（尤其是暗色侧边栏非激活项文字对比度）。
-- [ ] 同步更新本文档中的对应 token，保持规范与实现一致。
+- [ ] 浅色模式色板、字号、字重、间距、圆角严格匹配 Claude.ai Artifact 实测值。
+- [ ] 预览态（衬线）/ 外壳 UI（无衬线）/ 代码与源码态（等宽）字体分离清晰。
+- [ ] 标题与表格使用等高数字（无 `oldstyle-nums`），表 7.2 左/中/右对齐正确。
+- [ ] Frontmatter / Properties 去框去底色，引用块与 Callout 去底色仅留左侧 `4px` 竖条。
+- [ ] 行内代码为 `#f2f2f2` 小圆角芯片；代码块为纯白底 `#ebebeb` 细框 `12px` 圆角 + 多色 Shiki 语法高亮。
+- [ ] 表格表头底线 `#d0d0d0`、行间 `#ebebeb`，无顶线、无竖线、无斑马纹。
+- [ ] 任务列表复选框为圆角方形（`#d1d1d1` 已勾选态），已完成文字无多余删除线。
+- [ ] 源码模式全等宽 `12px`、行号右侧细竖线、当前行 `#f2f2f2`、标题紫色 `#8100c2`、行内代码无背景框。
+- [ ] Mermaid 外框圆角细边、节点 `#f0f0f0`。
+- [ ] 灰蓝与深色变体可读性正常（含暗色侧边栏非激活项对比度）。
+- [ ] `./scripts/check.sh` 全部通过。

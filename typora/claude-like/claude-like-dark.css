@@ -1,6 +1,6 @@
 @import "./claude-like/base.css";
 
-/* Dark variant — see ../../DESIGN.md */
+/* Dark variant — preserves warm-dark ambience with synced Claude layout & Shiki hierarchy, see ../../DESIGN.md */
 :root {
     --side-bar-bg-color: #171411;
     --control-text-color: #a7998b;
@@ -11,10 +11,11 @@
     --item-hover-bg-color: rgba(255, 255, 255, 0.07);
     --nav-active-bg-color: rgba(255, 255, 255, 0.11);
     --source-active-line-bg: rgba(255, 255, 255, 0.06);
-    --source-heading-color: #c4b5fd;
+    --source-heading-color: #d8b4fe;
     --source-gutter-color: #7c7268;
     --code-bg-color: #151210;
     --code-text-color: #e8dfd5;
+    --code-punct-color: #cbbdb0;
     --code-border-color: #332b25;
     --code-lang-color: #9f8f81;
     --border-color: #2f2924;
@@ -24,19 +25,31 @@
     --heading-color: #f2e9df;
     --link-color: #f2e9df;
     --link-underline-color: rgba(242, 233, 223, 0.35);
-    --quote-bg-color: #1c1815;
+    --quote-bg-color: transparent;
     --quote-border-color: #4c4037;
     --quote-text-color: #d0c2b4;
-    --table-border-strong-color: rgba(232, 223, 213, 0.22);
+    --table-border-strong-color: rgba(232, 223, 213, 0.26);
     --table-row-border-color: rgba(232, 223, 213, 0.14);
     --table-hover-color: rgba(255, 255, 255, 0.03);
     --code-muted-color: #9f8f81;
-    --code-keyword-color: #93c5fd;
+    --code-keyword-color: #d8b4fe;
+    --code-function-color: #93c5fd;
     --code-string-color: #86efac;
-    --code-number-color: #93c5fd;
+    --code-number-color: #5eead4;
+    --code-type-color: #fdba74;
+    --code-param-color: #fcd34d;
+    --code-property-color: #fca5a5;
+    --code-selector-color: #fda4af;
     --code-symbol-color: #93c5fd;
     --inline-code-color: #ede6de;
     --inline-code-bg-color: rgba(255, 255, 255, 0.09);
+    --checkbox-color: rgba(232, 223, 213, 0.48);
+    --checkbox-mark-color: #151210;
+    --mermaid-node-bg: #221d1a;
+    --mermaid-node-border: #3a322b;
+    --mermaid-edge-color: #8a7e72;
+    --scrollbar-thumb-color: rgba(232, 223, 213, 0.26);
+    --scrollbar-thumb-hover-color: rgba(232, 223, 213, 0.44);
     --rawblock-edit-panel-bd: #1d1917;
     --hr-opacity: 0.85;
     --code-tooltip-bg: var(--window-bg-color);

@@ -1,6 +1,7 @@
 /*
  * Claude-like for Typora — shared base stylesheet
  * Design tokens & visual specification: ../../DESIGN.md
+ * Visual baseline: Claude.ai Artifact Markdown viewer (Preview + Source + Shell Chrome).
  *
  * Installed to <THEMES_DIR>/claude-like/base.css and imported by
  * claude-like.css, claude-like-grey.css, and claude-like-dark.css.
@@ -41,74 +42,87 @@
     --active-file-text-color: var(--heading-color);
     --active-file-border-color: transparent;
     --hr-opacity: 1;
+    --transition-fast: 140ms ease;
     --code-tooltip-bg: var(--bg-color);
-    --code-tooltip-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    --code-tooltip-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.08);
     --quick-open-bg: var(--bg-color);
     --quick-open-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
     --dropdown-bg: var(--bg-color);
     --dropdown-divider-opacity: 0.8;
     --nav-group-active-color: #ffffff;
-    --menu-style-btn-bg: var(--window-bg-color);
+    --menu-style-btn-bg: var(--item-hover-bg-color);
     --menu-style-btn-image: none;
 }
 
 html {
-    font-size: 15.5px;
+    font-size: 15px;
     -webkit-font-smoothing: antialiased;
     background-color: var(--bg-color);
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb-color) transparent;
 }
 
 body {
     font-family: var(--font-body);
     color: var(--text-color);
     background-color: var(--bg-color);
-    line-height: 1.68;
+    line-height: 1.76;
     letter-spacing: 0;
     font-weight: 400;
 }
 
+::selection {
+    background-color: var(--select-text-bg-color);
+}
+
 #write {
-    max-width: 760px;
+    max-width: 768px;
     margin: 0 auto;
-    padding: 36px 32px 104px;
-}
-
-@media only screen and (min-width: 1400px) {
-    #write {
-        max-width: 800px;
-    }
-}
-
-@media only screen and (min-width: 1800px) {
-    #write {
-        max-width: 840px;
-    }
+    padding: 24px 44px 104px;
 }
 
 @media only screen and (max-width: 768px) {
     #write {
-        padding: 24px 20px 84px;
+        padding: 16px 24px 84px;
     }
 }
 
 #write > ul:first-child,
 #write > ol:first-child {
-    margin-top: 24px;
+    margin-top: 16px;
 }
 
+/* Frontmatter (matches Claude borderless minimal header metadata) */
+#write pre.md-meta-block {
+    padding: 0 0 1.25rem;
+    margin: 0 0 0.75rem !important;
+    font-family: var(--font-ui);
+    font-size: 0.875em;
+    line-height: 1.85;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--control-text-color);
+}
+
+/* Links */
 a {
     color: var(--link-color);
     text-decoration: underline;
     text-decoration-color: var(--link-underline-color);
-    text-underline-offset: 0.2em;
+    text-underline-offset: 2px;
     text-decoration-thickness: 1px;
+    transition: text-decoration-color var(--transition-fast);
 }
 
-a:hover {
+a:hover,
+a:focus {
     color: var(--accent-hover-color);
     text-decoration-color: currentColor;
 }
 
+/* Headings: compact Claude Artifact scale (22 / 18 / 16 / 16 / 14 / 14) */
 h1,
 h2,
 h3,
@@ -116,14 +130,15 @@ h4,
 h5,
 h6 {
     position: relative;
-    margin-top: 1.5em;
-    margin-bottom: 0.55em;
+    margin-top: 1.05em;
+    margin-bottom: 0.25em;
     font-family: var(--font-body);
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.45;
     color: var(--heading-color);
     letter-spacing: 0;
     font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "onum" 0;
     font-synthesis-weight: auto;
     cursor: text;
 }
@@ -153,47 +168,60 @@ h6 code {
 }
 
 h1 {
-    font-size: 1.52em;
-    line-height: 1.28;
-    margin-top: 0.4rem;
-    margin-bottom: 0.65em;
+    font-size: 1.467em;
+    line-height: 1.2;
+    margin-top: 1.15em;
+    margin-bottom: 0.3em;
 }
 
 h2 {
-    font-size: 1.24em;
-    line-height: 1.34;
-    margin-top: 1.6em;
-    margin-bottom: 0.55em;
+    font-size: 1.2em;
+    line-height: 1.47;
+    margin-top: 1.2em;
+    margin-bottom: 0.3em;
 }
 
 h3 {
-    font-size: 1.12em;
-    line-height: 1.38;
-    margin-top: 1.35em;
-    margin-bottom: 0.45em;
+    font-size: 1.067em;
+    line-height: 1.5;
+    margin-top: 0.95em;
+    margin-bottom: 0.25em;
 }
 
 h4 {
-    font-size: 1.04em;
-    line-height: 1.42;
+    font-size: 1.067em;
+    line-height: 1.5;
+    margin-top: 0.95em;
+    margin-bottom: 0.25em;
 }
 
 h5 {
-    font-size: 1em;
+    font-size: 0.933em;
+    line-height: 1.43;
+    margin-top: 0.9em;
+    margin-bottom: 0.2em;
+    font-variant: normal;
+    text-transform: none;
 }
 
 h6 {
-    font-size: 0.96em;
+    font-size: 0.933em;
+    line-height: 1.43;
+    margin-top: 0.9em;
+    margin-bottom: 0.2em;
     color: var(--control-text-color);
+    font-variant: normal;
+    text-transform: none;
 }
 
+/* Prose, emphasis, strikethrough & footnotes */
 p,
 blockquote,
 ul,
 ol,
 dl,
 table {
-    margin: 0.72em 0;
+    margin: 0.75em 0;
 }
 
 strong,
@@ -205,15 +233,36 @@ b {
     letter-spacing: 0;
 }
 
-li > ol,
-li > ul {
-    margin: 0.25em 0;
+del,
+s {
+    color: var(--control-text-color);
+    text-decoration-color: var(--control-text-color);
 }
 
+.footnotes,
+section.footnotes,
+.md-def-footnote {
+    color: var(--control-text-color);
+    font-size: 0.875em;
+    line-height: 1.65;
+}
+
+.md-def-name {
+    color: var(--control-text-color);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+}
+
+.md-footnote {
+    color: var(--link-color);
+    background-color: transparent;
+}
+
+/* Horizontal rule */
 hr {
     height: 1px;
     padding: 0;
-    margin: 26px 0;
+    margin: 16px 6px;
     background-color: var(--border-color);
     border: 0 none;
     overflow: hidden;
@@ -221,23 +270,38 @@ hr {
     opacity: var(--hr-opacity);
 }
 
+/* Lists & task lists */
 li p.first {
     display: inline-block;
 }
 
 ul,
 ol {
-    padding-left: 1.5rem;
+    padding-left: 2em;
+    margin: 0.5em 0 0.75em;
+}
+
+ol > li > ol {
+    list-style-type: lower-alpha;
+}
+
+ol > li > ol > li > ol {
+    list-style-type: lower-roman;
 }
 
 li {
-    padding-left: 0.15rem;
-    margin: 0.3em 0;
+    padding-left: 0.25em;
+    margin: 0.22em 0;
+}
+
+li > ol,
+li > ul {
+    margin: 0.22em 0;
 }
 
 ul li::marker,
 ol li::marker {
-    color: var(--heading-color);
+    color: currentColor;
 }
 
 ul:first-child,
@@ -250,18 +314,77 @@ ol:last-child {
     margin-bottom: 0;
 }
 
+.md-task-list-item {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.md-task-list-item > input {
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin: 0 0.5em 0 -1.45em;
+    padding: 0;
+    vertical-align: -2px;
+    border: 1px solid var(--checkbox-color);
+    border-radius: 4px;
+    background-color: transparent;
+    cursor: pointer;
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.md-task-list-item > input:checked {
+    background-color: var(--checkbox-color);
+    border-color: var(--checkbox-color);
+}
+
+.md-task-list-item > input:checked::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--checkbox-mark-color);
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+}
+
+/* Blockquote: borderless transparent, 4px neutral left bar */
 blockquote {
-    border-left: 3px solid var(--quote-border-color);
+    border-left: 4px solid var(--quote-border-color);
     background-color: var(--quote-bg-color);
-    padding: 0.55rem 1rem;
+    margin: 0.75em 0 0.75em 0.5em;
+    padding: 0 0 0 1em;
     color: var(--quote-text-color);
-    border-radius: 0 8px 8px 0;
+    border-radius: 0;
+}
+
+blockquote > :first-child {
+    margin-top: 0;
+}
+
+blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+blockquote > p + p,
+blockquote > ul,
+blockquote > ol,
+blockquote > blockquote {
+    margin-top: 0.75em;
 }
 
 blockquote blockquote {
     padding-right: 0;
 }
 
+/* Tables: horizontal hairlines only, respect column alignment */
 table {
     padding: 0;
     width: 100%;
@@ -270,7 +393,9 @@ table {
     border-bottom: 0;
     background-color: transparent;
     word-break: initial;
-    margin: 1rem 0 1.25rem;
+    margin: 0.75em 0 1.25em;
+    font-size: 0.933em;
+    line-height: 1.7;
 }
 
 table tr {
@@ -294,45 +419,31 @@ table tbody tr {
 
 table th {
     font-family: var(--font-body);
-    font-weight: 500;
+    font-weight: 600;
     border: 0;
     margin: 0;
-    padding: 10px 18px 10px 0;
-    text-align: left;
-    vertical-align: bottom;
+    padding: 8px 16px 8px 0;
+    vertical-align: top;
     color: var(--heading-color);
-    font-size: 0.94rem;
-    line-height: 1.5;
     letter-spacing: 0;
     font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "onum" 0;
 }
 
 table td {
     border: 0;
     margin: 0;
-    padding: 11px 18px 11px 0;
+    padding: 8px 16px 8px 0;
     vertical-align: top;
     font-family: var(--font-body);
-    font-size: 0.94rem;
-    line-height: 1.58;
     font-weight: 400;
     color: var(--text-color);
     font-variant-numeric: lining-nums tabular-nums;
-}
-
-table th:first-child,
-table td:first-child {
-    margin-top: 0;
-    color: var(--text-color);
-}
-
-table th:first-child {
-    color: var(--heading-color);
+    font-feature-settings: "lnum" 1, "onum" 0;
 }
 
 table th:last-child,
 table td:last-child {
-    margin-bottom: 0;
     padding-right: 0;
 }
 
@@ -347,6 +458,22 @@ table th strong {
     color: var(--heading-color);
 }
 
+/* Inline code */
+code,
+tt {
+    font-family: var(--font-mono);
+    border: 0;
+    background-color: var(--inline-code-bg-color);
+    color: var(--inline-code-color);
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-size: 0.9em;
+    line-height: 1.2;
+    font-style: normal;
+    box-shadow: none;
+}
+
+/* Fenced code blocks: white card, 1px hairline border, 12px radius */
 .CodeMirror-lines {
     padding-left: 0;
 }
@@ -373,23 +500,23 @@ pre.md-fences {
     border: 1px solid var(--code-border-color);
     background-color: var(--code-bg-color);
     color: var(--code-text-color);
-    border-radius: 10px;
-    padding: 0.95rem 1.1rem;
-    font-size: 0.875em;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 0.933em;
     box-shadow: none;
-    margin: 1rem 0 1.2rem;
-    line-height: 1.62;
+    margin: 0.75rem 0;
+    line-height: 1.625;
 }
 
 pre.md-fences[lang]:not([lang=""]) {
-    padding-top: 2.05rem;
+    padding-top: 34px;
 }
 
 pre.md-fences[lang]:not([lang=""])::before {
     content: attr(lang);
     position: absolute;
-    top: 0.6rem;
-    left: 1.1rem;
+    top: 10px;
+    left: 14px;
     font-family: var(--font-ui);
     font-size: 0.75rem;
     line-height: 1.2;
@@ -397,25 +524,6 @@ pre.md-fences[lang]:not([lang=""])::before {
     font-weight: 400;
     pointer-events: none;
     user-select: none;
-}
-
-code,
-tt {
-    font-family: var(--font-mono);
-    border: 1px solid var(--inline-code-border-color);
-    background-color: var(--inline-code-bg-color);
-    color: var(--inline-code-color);
-    border-radius: 5px;
-    padding: 0.1em 0.36em;
-    font-size: 0.875em;
-    box-shadow: none;
-}
-
-.md-inline-math,
-.md-inline-math .MathJax,
-.md-inline-math .MathJax_SVG,
-.md-inline-math mjx-container {
-    font-size: 1.06em !important;
 }
 
 .md-fences pre,
@@ -455,63 +563,145 @@ tt {
     border-left: 1px solid var(--code-text-color) !important;
 }
 
+/* Shiki-matched syntax highlighting in fenced code blocks */
 .md-fences .CodeMirror-linenumber,
 .md-fences .cm-comment,
 .md-fences .cm-meta {
     color: var(--code-muted-color) !important;
 }
 
-.md-fences .cm-keyword,
-.md-fences .cm-def,
-.md-fences .cm-variable-2,
-.md-fences .cm-variable-3,
-.md-fences .cm-atom,
-.md-fences .cm-builtin {
+.md-fences .cm-keyword {
     color: var(--code-keyword-color) !important;
 }
 
+.md-fences .cm-def,
+.md-fences .cm-builtin,
+.md-fences .cm-variable-2,
+.md-fences .cm-link {
+    color: var(--code-function-color) !important;
+}
+
 .md-fences .cm-string,
-.md-fences .cm-string-2 {
+.md-fences .cm-string-2,
+.md-fences .cm-positive {
     color: var(--code-string-color) !important;
 }
 
-.md-fences .cm-number {
+.md-fences .cm-number,
+.md-fences .cm-atom {
     color: var(--code-number-color) !important;
 }
 
-.md-fences .cm-tag,
-.md-fences .cm-attribute,
+.md-fences .cm-type,
+.md-fences .cm-variable-3 {
+    color: var(--code-type-color) !important;
+}
+
+.md-fences .cm-parameter {
+    color: var(--code-param-color) !important;
+}
+
 .md-fences .cm-property,
+.md-fences .cm-string.cm-property,
+.md-fences .cm-attribute,
+.md-fences .cm-tag {
+    color: var(--code-property-color) !important;
+}
+
 .md-fences .cm-qualifier,
-.md-fences .cm-link {
-    color: var(--code-symbol-color) !important;
+.md-fences .cm-negative {
+    color: var(--code-selector-color) !important;
 }
 
 .md-fences .cm-operator,
-.md-fences .cm-variable,
-.md-fences .cm-bracket {
+.md-fences .cm-bracket,
+.md-fences .cm-punctuation {
+    color: var(--code-punct-color) !important;
+}
+
+.md-fences .cm-variable {
     color: var(--code-text-color) !important;
 }
 
-/* Source Code Mode */
+/* Math */
+.md-inline-math,
+.md-inline-math .MathJax,
+.md-inline-math .MathJax_SVG,
+.md-inline-math mjx-container {
+    font-size: 1.04em !important;
+}
+
+.mathjax-block > .code-tooltip {
+    bottom: 0.375rem;
+}
+
+.md-mathjax-midline {
+    background: var(--item-hover-bg-color);
+}
+
+/* Mermaid diagrams: clean bordered white card with neutral grey nodes */
+.md-diagram-panel {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--code-bg-color);
+    padding: 16px;
+}
+
+.md-diagram-panel svg .node rect,
+.md-diagram-panel svg .node polygon,
+.md-diagram-panel svg .node circle,
+.md-diagram-panel svg .basic.label-container {
+    fill: var(--mermaid-node-bg) !important;
+    stroke: var(--mermaid-node-border) !important;
+    stroke-width: 1px !important;
+}
+
+.md-diagram-panel svg .flowchart-link,
+.md-diagram-panel svg .edgePath path {
+    stroke: var(--mermaid-edge-color) !important;
+    stroke-width: 1px !important;
+}
+
+.md-diagram-panel svg .arrowheadPath,
+.md-diagram-panel svg .marker {
+    fill: var(--mermaid-edge-color) !important;
+    stroke: var(--mermaid-edge-color) !important;
+}
+
+.md-diagram-panel svg .nodeLabel,
+.md-diagram-panel svg .label,
+.md-diagram-panel svg text {
+    color: var(--text-color) !important;
+    fill: var(--text-color) !important;
+    font-family: var(--font-ui) !important;
+}
+
+/* Source Code Mode: 100% monospace 12px, right hairline gutter, Shiki colors */
+#typora-source,
+#typora-source .CodeMirror,
+#typora-source .CodeMirror pre,
+#typora-source .cm-s-inner,
+#typora-source .cm-s-inner span {
+    font-family: var(--font-mono) !important;
+}
+
 #typora-source,
 #typora-source .CodeMirror {
     background-color: var(--bg-color) !important;
-    color: var(--text-color) !important;
-    font-family: var(--font-body) !important;
-    font-size: 0.94rem;
-    line-height: 1.65;
+    color: var(--code-text-color) !important;
+    font-size: 0.8em;
+    line-height: 1.833;
 }
 
 #typora-source .CodeMirror-gutters {
     background-color: var(--bg-color) !important;
-    border-right: 0 !important;
+    border-right: 1px solid var(--border-color) !important;
 }
 
 #typora-source .CodeMirror-linenumber {
     color: var(--source-gutter-color) !important;
-    font-family: var(--font-mono) !important;
-    font-size: 0.8em;
+    font-size: 1em;
+    padding-right: 8px;
 }
 
 #typora-source .CodeMirror-activeline-background {
@@ -523,7 +713,7 @@ tt {
 }
 
 #typora-source .cm-s-inner {
-    color: var(--text-color) !important;
+    color: var(--code-text-color) !important;
 }
 
 #typora-source .cm-s-inner .cm-header,
@@ -534,7 +724,8 @@ tt {
 #typora-source .cm-s-inner .cm-header-5,
 #typora-source .cm-s-inner .cm-header-6 {
     color: var(--source-heading-color) !important;
-    font-weight: 500;
+    font-weight: 400 !important;
+    font-size: 1em !important;
 }
 
 #typora-source .cm-s-inner .cm-comment,
@@ -542,51 +733,57 @@ tt {
     color: var(--code-muted-color) !important;
 }
 
-#typora-source .cm-s-inner .cm-keyword,
-#typora-source .cm-s-inner .cm-def,
-#typora-source .cm-s-inner .cm-atom,
-#typora-source .cm-s-inner .cm-builtin,
-#typora-source .cm-s-inner .cm-variable-2,
-#typora-source .cm-s-inner .cm-variable-3 {
+#typora-source .cm-s-inner .cm-keyword {
     color: var(--code-keyword-color) !important;
 }
 
+#typora-source .cm-s-inner .cm-def,
+#typora-source .cm-s-inner .cm-builtin,
+#typora-source .cm-s-inner .cm-variable-2 {
+    color: var(--code-function-color) !important;
+}
+
 #typora-source .cm-s-inner .cm-string,
-#typora-source .cm-s-inner .cm-string-2 {
+#typora-source .cm-s-inner .cm-string-2,
+#typora-source .cm-s-inner .cm-link {
     color: var(--code-string-color) !important;
 }
 
-#typora-source .cm-s-inner .cm-number {
+#typora-source .cm-s-inner .cm-number,
+#typora-source .cm-s-inner .cm-url,
+#typora-source .cm-s-inner .cm-atom {
     color: var(--code-number-color) !important;
 }
 
-#typora-source .cm-s-inner .cm-tag,
+#typora-source .cm-s-inner .cm-type,
+#typora-source .cm-s-inner .cm-variable-3 {
+    color: var(--code-type-color) !important;
+}
+
+#typora-source .cm-s-inner .cm-parameter {
+    color: var(--code-param-color) !important;
+}
+
+#typora-source .cm-s-inner .cm-property,
+#typora-source .cm-s-inner .cm-string.cm-property,
 #typora-source .cm-s-inner .cm-attribute,
+#typora-source .cm-s-inner .cm-tag {
+    color: var(--code-property-color) !important;
+}
+
 #typora-source .cm-s-inner .cm-qualifier,
-#typora-source .cm-s-inner .cm-link {
-    color: var(--code-symbol-color) !important;
+#typora-source .cm-s-inner .cm-negative {
+    color: var(--code-selector-color) !important;
 }
 
 #typora-source .cm-s-inner .cm-operator,
-#typora-source .cm-s-inner .cm-property,
-#typora-source .cm-s-inner .cm-variable,
-#typora-source .cm-s-inner .cm-bracket {
+#typora-source .cm-s-inner .cm-bracket,
+#typora-source .cm-s-inner .cm-punctuation {
+    color: var(--code-punct-color) !important;
+}
+
+#typora-source .cm-s-inner .cm-variable {
     color: var(--code-text-color) !important;
-}
-
-#typora-source .cm-s-inner .cm-formatting-code,
-#typora-source .cm-s-inner .cm-formatting-code-block,
-#typora-source .cm-s-inner .cm-inline-code,
-#typora-source .cm-s-inner .cm-codeblock,
-#typora-source .cm-s-inner .cm-hmd-indented-code,
-#typora-source .cm-s-inner .cm-formatting-task,
-#typora-source .cm-s-inner .cm-formatting-list {
-    font-family: var(--font-mono) !important;
-}
-
-.md-task-list-item > input {
-    margin-left: -1.3em;
-    accent-color: var(--accent-color);
 }
 
 @media print {
@@ -598,26 +795,6 @@ tt {
         page-break-inside: avoid;
         word-wrap: break-word;
     }
-}
-
-#write pre.md-meta-block {
-    padding: 0.9rem 1.1rem;
-    font-family: var(--font-mono);
-    font-size: 85%;
-    line-height: 1.55;
-    background-color: var(--quote-bg-color);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    color: var(--control-text-color);
-    margin-top: 0 !important;
-}
-
-.mathjax-block > .code-tooltip {
-    bottom: 0.375rem;
-}
-
-.md-mathjax-midline {
-    background: var(--item-hover-bg-color);
 }
 
 #write > h3.md-focus:before {
@@ -641,7 +818,7 @@ tt {
 }
 
 .md-image > .md-meta {
-    border-radius: 3px;
+    border-radius: 4px;
     padding: 2px 0 0 4px;
     font-size: 0.9em;
     color: inherit;
@@ -655,11 +832,12 @@ tt {
 .md-toc {
     margin-top: 20px;
     padding: 16px 20px;
-    background-color: var(--quote-bg-color);
+    background-color: var(--side-bar-bg-color);
     border: 1px solid var(--border-color);
-    border-radius: 10px;
+    border-radius: 12px;
 }
 
+/* Outer UI Chrome (sans-serif, #fafafa sidebar, #ebebeb hairlines, 8px radii) */
 .sidebar-tabs {
     border-bottom: 1px solid var(--border-color);
 }
@@ -717,7 +895,8 @@ tt {
 .file-list-item,
 .file-tree-node > .file-node-background,
 .outline-item {
-    border-radius: 7px;
+    border-radius: 8px;
+    transition: background-color var(--transition-fast);
 }
 
 .file-library-node.file-tree-node {
@@ -753,7 +932,7 @@ tt {
 
 #typora-quick-open {
     border: 1px solid var(--border-color);
-    border-radius: 10px;
+    border-radius: 12px;
     background-color: var(--quick-open-bg);
     box-shadow: var(--quick-open-shadow);
 }
@@ -763,7 +942,7 @@ tt {
     border-color: transparent;
     border-style: solid;
     border-width: 1px;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
 .on-focus-mode blockquote {
@@ -955,6 +1134,7 @@ footer {
     background-color: var(--dropdown-bg);
     border-color: var(--border-color);
     border-radius: 8px;
+    box-shadow: var(--code-tooltip-shadow);
 }
 
 .dropdown-menu .divider {
@@ -963,15 +1143,46 @@ footer {
 }
 
 .ty-preferences .window-content {
-    background-color: var(--window-bg-color);
+    background-color: var(--side-bar-bg-color);
 }
 
 .ty-preferences .nav-group-item.active {
     color: var(--nav-group-active-color);
     background: var(--accent-color);
+    border-radius: 8px;
 }
 
 .menu-item-container a.menu-style-btn {
     background-color: var(--menu-style-btn-bg);
     background-image: var(--menu-style-btn-image);
+    border-radius: 8px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb-color);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover-color);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition-fast: 1ms linear;
+    }
 }

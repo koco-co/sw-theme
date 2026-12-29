@@ -241,30 +241,29 @@ for row in font_rows[1:]:
 # 4b. Light palette from Section 3.1
 light_map = {
     "画布主背景": (typora_light, "--bg-color", obs_light, "--claude-bg"),
-    "窗口 / 顶栏底色": (typora_light, "--window-bg-color", obs_light, "--claude-chrome-bg"),
+    "侧边栏底色": (typora_light, "--side-bar-bg-color", obs_light, "--claude-bg-alt"),
+    "顶栏 / 工具栏底色": (typora_light, "--window-bg-color", obs_light, "--claude-chrome-bg"),
     "标题主色 / 强文字": (typora_light, "--heading-color", obs_light, "--claude-heading"),
     "正文主色": (typora_light, "--text-color", obs_light, "--claude-text"),
+    "次要文字": (typora_light, "--control-text-color", obs_light, "--claude-muted"),
     "弱化文字": (None, None, obs_light, "--claude-faint"),
     "代码语言标签": (typora_light, "--code-lang-color", obs_light, "--claude-code-lang"),
     "细边框 / 分割线": (typora_light, "--border-color", obs_light, "--claude-border"),
-    "强边框": (typora_light, "--border-strong-color", obs_light, "--claude-border-strong"),
+    "强边框 / 表头底线": (typora_light, "--border-strong-color", obs_light, "--claude-border-strong"),
     "悬停底色": (typora_light, "--item-hover-bg-color", obs_light, "--claude-bg-hover"),
     "导航选中底色": (typora_light, "--nav-active-bg-color", obs_light, "--claude-nav-active"),
     "源码当前行高亮": (typora_light, "--source-active-line-bg", obs_light, "--claude-active-line"),
     "行内代码底色": (typora_light, "--inline-code-bg-color", obs_light, "--claude-inline-code-bg"),
+    "引用左竖条": (typora_light, "--quote-border-color", obs_light, "--claude-quote-border"),
     "中性强调色": (typora_light, "--accent-color", obs_light, "--claude-accent"),
     "文本选区": (typora_light, "--select-text-bg-color", obs_light, "--claude-selection"),
     "链接下划线": (typora_light, "--link-underline-color", obs_light, "--claude-link-underline"),
     "表格行悬停": (typora_light, "--table-hover-color", obs_light, "--claude-table-hover"),
+    "任务勾选框": (typora_light, "--checkbox-color", obs_light, "--claude-checkbox"),
+    "Mermaid 节点底色": (typora_light, "--mermaid-node-bg", obs_light, "--claude-mermaid-node-bg"),
 }
 for row in parse_md_table(design_md, "### 3.1 浅色模式")[1:]:
     label, val_cell = row[0], row[1]
-    if label == "次要文字":
-        vals = backtick_values(val_cell)
-        if len(vals) >= 2:
-            expect_eq("Light Obsidian 次要文字", obs_light.get("--claude-muted"), vals[0])
-            expect_eq("Light Typora 次要文字", typora_light.get("--control-text-color"), vals[1])
-        continue
     if label not in light_map:
         continue
     expected = backtick_values(val_cell)[0]
@@ -300,72 +299,66 @@ for row in parse_md_table(design_md, "### 3.2 灰蓝与深色变体")[1:]:
     expect_eq(f"Obsidian Dark {ob_k}", obs_dark.get(ob_k), backtick_values(row[3])[0])
 
 # 4d. Syntax & source heading colors from Section 3.3
-syntax_rows = {r[0]: r for r in parse_md_table(design_md, "### 3.3 语法高亮与源码标题色")[1:]}
-if "源码态标题（`#`–`######`）" in syntax_rows:
-    r = syntax_rows["源码态标题（`#`–`######`）"]
+syntax_rows = {r[0]: r for r in parse_md_table(design_md, "### 3.3 语法高亮与源码着色")[1:]}
+single_dark_tokens = [
+    ("源码态标题（`#`–`######`）", "--source-heading-color", "--claude-source-heading"),
+    ("关键字 / CSS 单位", "--code-keyword-color", "--claude-code-keyword"),
+    ("函数 / 命令 / 内建", "--code-function-color", "--claude-code-function"),
+    ("字符串 / 正则 / Diff `+` / 链接文本 / YAML 值", "--code-string-color", "--claude-code-string"),
+    ("数字 / 布尔 / 常量 / URL / 转义", "--code-number-color", "--claude-code-number"),
+    ("类型 / 类名", "--code-type-color", "--claude-code-type"),
+    ("参数", "--code-param-color", "--claude-code-param"),
+    ("属性 / JSON 键 / YAML 键 / 标签", "--code-property-color", "--claude-code-property"),
+    ("CSS 类选择器 / Diff `-`", "--code-selector-color", "--claude-code-selector"),
+]
+for label, ty_k, ob_k in single_dark_tokens:
+    if label not in syntax_rows:
+        errors.append(f"DESIGN.md missing syntax row: {label}")
+        continue
+    r = syntax_rows[label]
     light_c, dark_c = backtick_values(r[1])[0], backtick_values(r[2])[0]
-    expect_eq("Light Typora --source-heading-color", typora_light.get("--source-heading-color"), light_c)
-    expect_eq("Light Obsidian --claude-source-heading", obs_light.get("--claude-source-heading"), light_c)
-    expect_eq("Grey Typora --source-heading-color", typora_grey.get("--source-heading-color"), dark_c)
-    expect_eq("Dark Typora --source-heading-color", typora_dark.get("--source-heading-color"), dark_c)
-    expect_eq("Dark Obsidian --claude-source-heading", obs_dark.get("--claude-source-heading"), dark_c)
+    expect_eq(f"Light Typora {ty_k}", typora_light.get(ty_k), light_c)
+    expect_eq(f"Light Obsidian {ob_k}", obs_light.get(ob_k), light_c)
+    expect_eq(f"Grey Typora {ty_k}", typora_grey.get(ty_k), dark_c)
+    expect_eq(f"Dark Typora {ty_k}", typora_dark.get(ty_k), dark_c)
+    expect_eq(f"Dark Obsidian {ob_k}", obs_dark.get(ob_k), dark_c)
 
-if "源码行号槽" in syntax_rows:
-    r = syntax_rows["源码行号槽"]
+triple_dark_tokens = [
+    ("默认代码文字", "--code-text-color", "--claude-code-text"),
+    ("标点 / 操作符 / 括号", "--code-punct-color", "--claude-code-punct"),
+    ("注释 / Meta", "--code-muted-color", "--claude-code-muted"),
+    ("源码行号槽", "--source-gutter-color", "--claude-source-gutter"),
+]
+for label, ty_k, ob_k in triple_dark_tokens:
+    if label not in syntax_rows:
+        errors.append(f"DESIGN.md missing syntax row: {label}")
+        continue
+    r = syntax_rows[label]
     light_c = backtick_values(r[1])[0]
     g_c, d_c, o_c = backtick_values(r[2])
-    expect_eq("Light Typora --source-gutter-color", typora_light.get("--source-gutter-color"), light_c)
-    expect_eq("Light Obsidian --claude-source-gutter", obs_light.get("--claude-source-gutter"), light_c)
-    expect_eq("Grey Typora --source-gutter-color", typora_grey.get("--source-gutter-color"), g_c)
-    expect_eq("Dark Typora --source-gutter-color", typora_dark.get("--source-gutter-color"), d_c)
-    expect_eq("Dark Obsidian --claude-source-gutter", obs_dark.get("--claude-source-gutter"), o_c)
-
-if "注释 / Meta" in syntax_rows:
-    r = syntax_rows["注释 / Meta"]
-    light_c = backtick_values(r[1])[0]
-    g_c, d_c, o_c = backtick_values(r[2])
-    expect_eq("Light Typora --code-muted-color", typora_light.get("--code-muted-color"), light_c)
-    expect_eq("Light Obsidian --claude-code-muted", obs_light.get("--claude-code-muted"), light_c)
-    expect_eq("Grey Typora --code-muted-color", typora_grey.get("--code-muted-color"), g_c)
-    expect_eq("Dark Typora --code-muted-color", typora_dark.get("--code-muted-color"), d_c)
-    expect_eq("Dark Obsidian --claude-code-muted", obs_dark.get("--claude-code-muted"), o_c)
-
-if "命令 / 关键字 / 内建 / 数字 / 标签" in syntax_rows:
-    r = syntax_rows["命令 / 关键字 / 内建 / 数字 / 标签"]
-    light_c, dark_c = backtick_values(r[1])[0], backtick_values(r[2])[0]
-    for name, src in [("Light Typora", typora_light), ("Grey Typora", typora_grey), ("Dark Typora", typora_dark)]:
-        exp = light_c if name.startswith("Light") else dark_c
-        for k in ("--code-keyword-color", "--code-number-color", "--code-symbol-color"):
-            expect_eq(f"{name} {k}", src.get(k), exp)
-    for name, src in [("Light Obsidian", obs_light), ("Dark Obsidian", obs_dark)]:
-        exp = light_c if name.startswith("Light") else dark_c
-        for k in ("--claude-code-keyword", "--claude-code-number", "--claude-code-symbol"):
-            expect_eq(f"{name} {k}", src.get(k), exp)
-
-if "字符串 / 正则 / 字符" in syntax_rows:
-    r = syntax_rows["字符串 / 正则 / 字符"]
-    light_c, dark_c = backtick_values(r[1])[0], backtick_values(r[2])[0]
-    expect_eq("Light Typora --code-string-color", typora_light.get("--code-string-color"), light_c)
-    expect_eq("Grey Typora --code-string-color", typora_grey.get("--code-string-color"), dark_c)
-    expect_eq("Dark Typora --code-string-color", typora_dark.get("--code-string-color"), dark_c)
-    expect_eq("Light Obsidian --claude-code-string", obs_light.get("--claude-code-string"), light_c)
-    expect_eq("Dark Obsidian --claude-code-string", obs_dark.get("--claude-code-string"), dark_c)
+    expect_eq(f"Light Typora {ty_k}", typora_light.get(ty_k), light_c)
+    expect_eq(f"Light Obsidian {ob_k}", obs_light.get(ob_k), light_c)
+    expect_eq(f"Grey Typora {ty_k}", typora_grey.get(ty_k), g_c)
+    expect_eq(f"Dark Typora {ty_k}", typora_dark.get(ty_k), d_c)
+    expect_eq(f"Dark Obsidian {ob_k}", obs_dark.get(ob_k), o_c)
 
 # 4e. Obsidian heading scale & radii spot check from Sections 2.2 & 4.2
 for lvl, sz, lh in [
-    ("1", "1.52em", "1.28"),
-    ("2", "1.24em", "1.34"),
-    ("3", "1.12em", "1.38"),
-    ("4", "1.04em", "1.42"),
+    ("1", "1.467em", "1.2"),
+    ("2", "1.2em", "1.47"),
+    ("3", "1.067em", "1.5"),
+    ("4", "1.067em", "1.5"),
+    ("5", "0.933em", "1.43"),
+    ("6", "0.933em", "1.43"),
 ]:
     expect_eq(f"Obsidian --h{lvl}-size", obs_base.get(f"--h{lvl}-size"), sz)
     expect_eq(f"Obsidian --h{lvl}-weight", obs_base.get(f"--h{lvl}-weight"), "600")
     expect_eq(f"Obsidian --h{lvl}-line-height", obs_base.get(f"--h{lvl}-line-height"), lh)
 
-for key, val in [("xs", "5px"), ("sm", "7px"), ("md", "10px"), ("lg", "12px")]:
+for key, val in [("xs", "4px"), ("sm", "8px"), ("md", "12px"), ("lg", "12px")]:
     expect_eq(f"Obsidian --claude-radius-{key}", obs_base.get(f"--claude-radius-{key}"), val)
 
-expect_eq("Obsidian --claude-content-line-height", obs_base.get("--claude-content-line-height"), "1.68")
+expect_eq("Obsidian --claude-content-line-height", obs_base.get("--claude-content-line-height"), "1.76")
 
 if errors:
     print("FAIL:", file=sys.stderr)
