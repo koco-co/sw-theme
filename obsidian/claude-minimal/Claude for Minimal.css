@@ -27,6 +27,15 @@ body {
   --font-editor: var(--claude-font-text);
   --font-monospace-theme: var(--claude-font-code);
   --font-monospace: var(--claude-font-code);
+  /*
+   * Obsidian writes Appearance font choices as inline --font-*-override
+   * variables on <body>, which take precedence over *-theme variables.
+   * Override them here so the snippet's font stack always takes effect.
+   */
+  --font-interface-override: var(--claude-font-interface) !important;
+  --font-text-override: var(--claude-font-text) !important;
+  --font-print-override: var(--claude-font-text) !important;
+  --font-monospace-override: var(--claude-font-code) !important;
   --h1-size: 1.58em;
   --h2-size: 1.29em;
   --h3-size: 1.15em;
