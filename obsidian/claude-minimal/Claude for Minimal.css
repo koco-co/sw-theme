@@ -927,11 +927,11 @@ select,
   margin: 0.75rem 0;
 }
 
-.markdown-rendered pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text) {
+.markdown-rendered pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text):not(.language-txt) {
   padding-top: 34px !important;
 }
 
-.markdown-rendered pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text)::before {
+.markdown-rendered pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text):not(.language-txt)::before {
   position: absolute;
   top: 10px;
   left: 14px;
@@ -948,27 +948,84 @@ select,
 .markdown-rendered pre.language-sh::before { content: "sh"; }
 .markdown-rendered pre.language-shell::before { content: "shell"; }
 .markdown-rendered pre.language-zsh::before { content: "zsh"; }
+.markdown-rendered pre.language-powershell::before { content: "powershell"; }
+.markdown-rendered pre.language-ps1::before { content: "ps1"; }
+.markdown-rendered pre.language-bat::before { content: "bat"; }
+.markdown-rendered pre.language-cmd::before { content: "cmd"; }
 .markdown-rendered pre.language-python::before { content: "python"; }
 .markdown-rendered pre.language-py::before { content: "py"; }
 .markdown-rendered pre.language-typescript::before { content: "typescript"; }
 .markdown-rendered pre.language-ts::before { content: "ts"; }
+.markdown-rendered pre.language-tsx::before { content: "tsx"; }
 .markdown-rendered pre.language-javascript::before { content: "javascript"; }
 .markdown-rendered pre.language-js::before { content: "js"; }
+.markdown-rendered pre.language-jsx::before { content: "jsx"; }
+.markdown-rendered pre.language-svelte::before { content: "svelte"; }
+.markdown-rendered pre.language-vue::before { content: "vue"; }
 .markdown-rendered pre.language-json::before { content: "json"; }
-.markdown-rendered pre.language-css::before { content: "css"; }
-.markdown-rendered pre.language-html::before { content: "html"; }
-.markdown-rendered pre.language-xml::before { content: "xml"; }
+.markdown-rendered pre.language-jsonc::before { content: "jsonc"; }
 .markdown-rendered pre.language-yaml::before { content: "yaml"; }
 .markdown-rendered pre.language-yml::before { content: "yml"; }
+.markdown-rendered pre.language-toml::before { content: "toml"; }
+.markdown-rendered pre.language-ini::before { content: "ini"; }
+.markdown-rendered pre.language-dotenv::before { content: "dotenv"; }
+.markdown-rendered pre.language-env::before { content: "env"; }
+.markdown-rendered pre.language-css::before { content: "css"; }
+.markdown-rendered pre.language-scss::before { content: "scss"; }
+.markdown-rendered pre.language-sass::before { content: "sass"; }
+.markdown-rendered pre.language-less::before { content: "less"; }
+.markdown-rendered pre.language-html::before { content: "html"; }
+.markdown-rendered pre.language-xml::before { content: "xml"; }
+.markdown-rendered pre.language-svg::before { content: "svg"; }
 .markdown-rendered pre.language-diff::before { content: "diff"; }
 .markdown-rendered pre.language-sql::before { content: "sql"; }
+.markdown-rendered pre.language-graphql::before { content: "graphql"; }
+.markdown-rendered pre.language-gql::before { content: "gql"; }
+.markdown-rendered pre.language-prisma::before { content: "prisma"; }
+.markdown-rendered pre.language-http::before { content: "http"; }
+.markdown-rendered pre.language-csv::before { content: "csv"; }
+.markdown-rendered pre.language-regex::before { content: "regex"; }
 .markdown-rendered pre.language-markdown::before { content: "markdown"; }
 .markdown-rendered pre.language-md::before { content: "md"; }
+.markdown-rendered pre.language-latex::before { content: "latex"; }
+.markdown-rendered pre.language-tex::before { content: "tex"; }
+.markdown-rendered pre.language-dockerfile::before { content: "dockerfile"; }
+.markdown-rendered pre.language-docker::before { content: "docker"; }
+.markdown-rendered pre.language-makefile::before { content: "makefile"; }
+.markdown-rendered pre.language-make::before { content: "make"; }
+.markdown-rendered pre.language-nginx::before { content: "nginx"; }
+.markdown-rendered pre.language-hcl::before { content: "hcl"; }
+.markdown-rendered pre.language-terraform::before { content: "terraform"; }
+.markdown-rendered pre.language-nix::before { content: "nix"; }
+.markdown-rendered pre.language-proto::before { content: "proto"; }
+.markdown-rendered pre.language-protobuf::before { content: "protobuf"; }
 .markdown-rendered pre.language-go::before { content: "go"; }
 .markdown-rendered pre.language-rust::before { content: "rust"; }
+.markdown-rendered pre.language-zig::before { content: "zig"; }
 .markdown-rendered pre.language-java::before { content: "java"; }
+.markdown-rendered pre.language-kotlin::before { content: "kotlin"; }
+.markdown-rendered pre.language-scala::before { content: "scala"; }
+.markdown-rendered pre.language-groovy::before { content: "groovy"; }
+.markdown-rendered pre.language-swift::before { content: "swift"; }
 .markdown-rendered pre.language-c::before { content: "c"; }
 .markdown-rendered pre.language-cpp::before { content: "cpp"; }
+.markdown-rendered pre.language-csharp::before { content: "csharp"; }
+.markdown-rendered pre.language-cs::before { content: "cs"; }
+.markdown-rendered pre.language-objectivec::before { content: "objectivec"; }
+.markdown-rendered pre.language-objc::before { content: "objc"; }
+.markdown-rendered pre.language-ruby::before { content: "ruby"; }
+.markdown-rendered pre.language-rb::before { content: "rb"; }
+.markdown-rendered pre.language-php::before { content: "php"; }
+.markdown-rendered pre.language-perl::before { content: "perl"; }
+.markdown-rendered pre.language-lua::before { content: "lua"; }
+.markdown-rendered pre.language-r::before { content: "r"; }
+.markdown-rendered pre.language-elixir::before { content: "elixir"; }
+.markdown-rendered pre.language-haskell::before { content: "haskell"; }
+.markdown-rendered pre.language-clojure::before { content: "clojure"; }
+.markdown-rendered pre.language-dart::before { content: "dart"; }
+.markdown-rendered pre.language-solidity::before { content: "solidity"; }
+.markdown-rendered pre.language-awk::before { content: "awk"; }
+.markdown-rendered pre.language-sed::before { content: "sed"; }
 
 .markdown-rendered pre > code {
   background: transparent !important;

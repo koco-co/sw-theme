@@ -46,6 +46,9 @@ sw-theme/
 
 ```bash
 ./scripts/check.sh
+
+# 按需在运行中的 Obsidian 里截取 Light / Dark 预览与源码对比图（--public 会裁剪侧栏与状态栏）
+./scripts/verify-obsidian-shots.sh --public --out /tmp/sw-theme-shots
 ```
 
 脚本会执行 shell 语法检查、临时目录安装冒烟测试、CSS 大括号与禁用旧 token 扫描、`@import` 与字体资源路径验证，以及 `DESIGN.md` 与 Typora / Obsidian CSS 变量的自动对齐校验。GitHub Actions（`.github/workflows/check.yml`）在每次 `push` 与 `pull_request` 时会自动运行同一套校验。
