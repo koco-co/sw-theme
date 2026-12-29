@@ -10,7 +10,7 @@ status: ready
 version: 1.0
 ---
 
-# Markdown 标签与排版测试 2026-12-30
+# Markdown 标签与排版测试
 
 这是一份用于对比 Typora 与 Obsidian 主题样式的基准文档。它覆盖了常见 Markdown 语法、主流扩展符号与中英数混排场景，可用于同时检查**阅读/预览态**、**Obsidian Live Preview** 与**源码模式**下的字体、字重、间距、颜色、边框和对齐表现。
 

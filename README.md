@@ -7,7 +7,7 @@
 ```text
 sw-theme/
 ├── DESIGN.md                       # 公共视觉设计规范（色彩、字体、间距、组件、源码态）
-├── md-tags.md                      # 全标签排版基准测试文档（供 Typora / Obsidian 对比主题）
+├── SHOWCASE.md                     # 全标签排版基准测试文档（供 Typora / Obsidian 对比主题）
 ├── fonts/                          # 顶层字体，供安装脚本分发
 ├── scripts/                        # 安装与校验脚本
 ├── typora/claude-like/             # base.css 公共样式 + 浅色 / 灰蓝 grey / 深色 dark 变量入口
