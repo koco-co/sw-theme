@@ -298,9 +298,12 @@ for row in parse_md_table(design_md, "### 3.2 灰蓝与深色变体")[1:]:
     expect_eq(f"Typora Dark {ty_k}", typora_dark.get(ty_k), backtick_values(row[2])[0])
     expect_eq(f"Obsidian Dark {ob_k}", obs_dark.get(ob_k), backtick_values(row[3])[0])
 
-# 4d. Syntax & source heading colors from Section 3.3
+# 4d. Syntax & source heading colors from Section 3.3 (Light | Grey | Dark)
 syntax_rows = {r[0]: r for r in parse_md_table(design_md, "### 3.3 语法高亮与源码着色")[1:]}
-single_dark_tokens = [
+syntax_tokens = [
+    ("默认代码文字", "--code-text-color", "--claude-code-text"),
+    ("标点 / 操作符 / 括号", "--code-punct-color", "--claude-code-punct"),
+    ("注释 / Meta", "--code-muted-color", "--claude-code-muted"),
     ("源码态标题（`#`–`######`）", "--source-heading-color", "--claude-source-heading"),
     ("关键字 / CSS 单位", "--code-keyword-color", "--claude-code-keyword"),
     ("函数 / 命令 / 内建", "--code-function-color", "--claude-code-function"),
@@ -310,37 +313,19 @@ single_dark_tokens = [
     ("参数", "--code-param-color", "--claude-code-param"),
     ("属性 / JSON 键 / YAML 键 / 标签", "--code-property-color", "--claude-code-property"),
     ("CSS 类选择器 / Diff `-`", "--code-selector-color", "--claude-code-selector"),
-]
-for label, ty_k, ob_k in single_dark_tokens:
-    if label not in syntax_rows:
-        errors.append(f"DESIGN.md missing syntax row: {label}")
-        continue
-    r = syntax_rows[label]
-    light_c, dark_c = backtick_values(r[1])[0], backtick_values(r[2])[0]
-    expect_eq(f"Light Typora {ty_k}", typora_light.get(ty_k), light_c)
-    expect_eq(f"Light Obsidian {ob_k}", obs_light.get(ob_k), light_c)
-    expect_eq(f"Grey Typora {ty_k}", typora_grey.get(ty_k), dark_c)
-    expect_eq(f"Dark Typora {ty_k}", typora_dark.get(ty_k), dark_c)
-    expect_eq(f"Dark Obsidian {ob_k}", obs_dark.get(ob_k), dark_c)
-
-triple_dark_tokens = [
-    ("默认代码文字", "--code-text-color", "--claude-code-text"),
-    ("标点 / 操作符 / 括号", "--code-punct-color", "--claude-code-punct"),
-    ("注释 / Meta", "--code-muted-color", "--claude-code-muted"),
     ("源码行号槽", "--source-gutter-color", "--claude-source-gutter"),
 ]
-for label, ty_k, ob_k in triple_dark_tokens:
+for label, ty_k, ob_k in syntax_tokens:
     if label not in syntax_rows:
         errors.append(f"DESIGN.md missing syntax row: {label}")
         continue
     r = syntax_rows[label]
-    light_c = backtick_values(r[1])[0]
-    g_c, d_c, o_c = backtick_values(r[2])
+    light_c, grey_c, dark_c = backtick_values(r[1])[0], backtick_values(r[2])[0], backtick_values(r[3])[0]
     expect_eq(f"Light Typora {ty_k}", typora_light.get(ty_k), light_c)
     expect_eq(f"Light Obsidian {ob_k}", obs_light.get(ob_k), light_c)
-    expect_eq(f"Grey Typora {ty_k}", typora_grey.get(ty_k), g_c)
-    expect_eq(f"Dark Typora {ty_k}", typora_dark.get(ty_k), d_c)
-    expect_eq(f"Dark Obsidian {ob_k}", obs_dark.get(ob_k), o_c)
+    expect_eq(f"Grey Typora {ty_k}", typora_grey.get(ty_k), grey_c)
+    expect_eq(f"Dark Typora {ty_k}", typora_dark.get(ty_k), dark_c)
+    expect_eq(f"Dark Obsidian {ob_k}", obs_dark.get(ob_k), dark_c)
 
 # 4e. Obsidian heading scale & radii spot check from Sections 2.2 & 4.2
 for lvl, sz, lh in [
