@@ -40,7 +40,7 @@
     --quote-border-color: #6a7178;
     --quote-text-color: #c4cad1;
     --table-alt-color: #474d55;
-    --font-body: "Anthropic Serif Web", "Anthropic Serif", Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Hiragino Sans GB", serif;
+    --font-body: "Anthropic Serif Web", "Anthropic Serif", Georgia, "Times New Roman", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", serif;
     --font-ui: "Anthropic Sans Web", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
     --font-mono: "Anthropic Mono Web", Menlo, Monaco, "SF Mono", Consolas, "Sarasa Mono SC", "Cascadia Code", monospace;
     --table-border-strong-color: #6c7480;
