@@ -85,11 +85,10 @@ fi
 SNIPPET_SRC="$REPO_ROOT/obsidian/claude-minimal/Claude for Minimal.css"
 SNIPPET_DIR="$VAULT_DIR/.obsidian/snippets"
 ANTHROPIC_FONT_SRC="$REPO_ROOT/fonts/anthropic"
-NOTO_FONT_SRC="$REPO_ROOT/fonts/noto-serif-sc"
 OBSIDIAN_ANTHROPIC_FONTS=(
   AnthropicSerifWebText.ttf
   AnthropicSansWebText.ttf
-  AnthropicMonoVariable.ttf
+  AnthropicMonoWeb.ttf
 )
 
 log "Obsidian vault: $VAULT_DIR"
@@ -105,21 +104,12 @@ install_fonts() {
     warn "Install these files from repository fonts/ via the OS font installer:"
     warn "  $ANTHROPIC_FONT_SRC/AnthropicSerifWebText.ttf"
     warn "  $ANTHROPIC_FONT_SRC/AnthropicSansWebText.ttf"
-    warn "  $ANTHROPIC_FONT_SRC/AnthropicMonoVariable.ttf"
-    warn "  $NOTO_FONT_SRC/NotoSerifSC-*.ttf"
+    warn "  $ANTHROPIC_FONT_SRC/AnthropicMonoWeb.ttf"
     return 0
   fi
 
   log "Installing Obsidian fonts into: $font_dir"
   copy_fonts "$ANTHROPIC_FONT_SRC" "$font_dir" "${OBSIDIAN_ANTHROPIC_FONTS[@]}"
-
-  local noto_files=()
-  local file
-  for file in "$NOTO_FONT_SRC"/*.ttf; do
-    [ -f "$file" ] || die "no Noto Serif SC fonts found in $NOTO_FONT_SRC"
-    noto_files+=("$(basename "$file")")
-  done
-  copy_fonts "$NOTO_FONT_SRC" "$font_dir" "${noto_files[@]}"
 
   if [ "$platform" = "linux" ] && [ "$DRY_RUN" != "1" ]; then
     if command -v fc-cache >/dev/null 2>&1; then

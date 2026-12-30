@@ -29,10 +29,10 @@
 | --- | --- | --- | --- |
 | 正文与标题 | `--font-body` / `--claude-font-text` | `"Anthropic CJK Punctuation", "Anthropic Serif Web", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif` | 预览态文档正文、H1–H6、表格、引用 |
 | 外部 UI | `--font-ui` / `--claude-font-interface` | `"Anthropic Sans Web", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` | 侧边栏、标签页、顶栏/工具栏、按钮、弹窗、菜单、状态栏、Properties/Frontmatter、代码块语言标签、Mermaid 节点文字 |
-| 等宽代码 | `--font-mono` / `--claude-font-code` | `"Anthropic Mono Web", "Anthropic Mono Variable", Menlo, Monaco, "SF Mono", Consolas, "Songti SC", "Noto Serif SC", monospace` | 行内代码、代码块、源码视图全文与行号槽 |
+| 等宽代码 | `--font-mono` / `--claude-font-code` | `"Anthropic Mono Web", Menlo, Monaco, "SF Mono", Consolas, "Songti SC", "Noto Serif SC", monospace` | 行内代码、代码块、源码视图全文与行号槽 |
 
 > **约束**：
-> - 中文正文优先 `Songti SC`（macOS 预装，与 Claude 实测 `--font-cjk-serif-sc` 顺序一致），以 `Noto Serif SC` 兜底（由安装脚本分发）。
+> - 中文正文优先 `Songti SC`（macOS 预装，与 Claude 实测 `--font-cjk-serif-sc` 顺序一致），以 `Noto Serif SC` 作可选系统兜底（不再随仓库分发）。
 > - 通过 `Anthropic CJK Punctuation` `@font-face`（`unicode-range: U+2014, U+2026`，分别映射 `HiraginoSansGB-W3/W6` 与 `NotoSansCJKsc`）确保破折号 `—` 与省略号 `…` 保持全角宽度。
 > - 仓库随附的 `fonts/anthropic/*.ttf` 目前为 Regular-400 单字重静态提取文件（无 `fvar`），故保持 `font-synthesis-weight: auto`；如需真实多字重且开源可分发的替代方案，见 `README.md` / 后续字体替换评估。
 > - Obsidian snippet 直接声明并强制应用以上字体栈，确保任意 Vault 开箱即用；**禁止**将侧边栏、标签页、面包屑、工具栏等外壳 UI 误指向衬线体。

@@ -40,7 +40,7 @@ sw-theme/
 ./scripts/install-obsidian.sh /path/to/YourVault --dry-run
 ```
 
-脚本会把 `Claude for Minimal.css` 复制到 vault 的 `.obsidian/snippets/`。随后在 `Settings -> Appearance -> CSS snippets` 刷新并启用 `Claude for Minimal`；安装字体后需完全重启 Obsidian。省略 vault 路径时，脚本会读取 `OBSIDIAN_VAULT` 或在当前 vault 目录内自动探测；未指定 `--with-fonts` 或 `--no-fonts` 时会交互询问。Windows 下脚本不自动安装字体，会打印需要手动安装的字体列表。
+脚本会把 `Claude for Minimal.css` 复制到 vault 的 `.obsidian/snippets/`。传入 `--with-fonts` 时仅安装 `fonts/anthropic/` 下的 3 个字体（`AnthropicSerifWebText.ttf`、`AnthropicSansWebText.ttf`、`AnthropicMonoWeb.ttf`），中文正文在 macOS 下直接使用系统预装 `Songti SC`。随后在 `Settings -> Appearance -> CSS snippets` 刷新并启用 `Claude for Minimal`；安装字体后需完全重启 Obsidian。省略 vault 路径时，脚本会读取 `OBSIDIAN_VAULT` 或在当前 vault 目录内自动探测；未指定 `--with-fonts` 或 `--no-fonts` 时会交互询问。Windows 下脚本不自动安装字体，会打印需要手动安装的字体列表。
 
 ## 校验
 
