@@ -148,12 +148,10 @@ body.theme-light.minimal-default-light {
   --claude-code-param: #b84f05;
   --claude-code-property: #b80a18;
   --claude-code-selector: #bd0f1e;
-  --claude-code-symbol: #0051c2;
 
   --claude-source-heading: #8100c2;
   --claude-source-gutter: #666666;
 
-  --claude-quote-bg: transparent;
   --claude-quote-border: #e6e6e6;
   --claude-quote-border-width: 4px;
   --claude-table-hover: rgba(0, 0, 0, 0.02);
@@ -308,12 +306,10 @@ body.theme-dark.minimal-default-dark {
   --claude-code-param: #f7ab5f;
   --claude-code-property: #f47b85;
   --claude-code-selector: #f07580;
-  --claude-code-symbol: #70b8ff;
 
   --claude-source-heading: #cc7bf4;
   --claude-source-gutter: #818181;
 
-  --claude-quote-bg: transparent;
   --claude-quote-border: rgba(255, 255, 255, 0.14);
   --claude-quote-border-width: 4px;
   --claude-table-hover: rgba(255, 255, 255, 0.03);
