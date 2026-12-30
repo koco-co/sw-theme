@@ -343,7 +343,21 @@ for lvl, sz, lh in [
 for key, val in [("xs", "4px"), ("sm", "8px"), ("md", "12px"), ("lg", "12px")]:
     expect_eq(f"Obsidian --claude-radius-{key}", obs_base.get(f"--claude-radius-{key}"), val)
 
-expect_eq("Obsidian --claude-content-line-height", obs_base.get("--claude-content-line-height"), "1.76")
+expect_eq("Obsidian --claude-content-line-height", obs_base.get("--claude-content-line-height"), "1.6")
+expect_eq("Obsidian --hr-thickness", obs_base.get("--hr-thickness"), "1px")
+expect_eq("Obsidian --h1-letter-spacing", obs_base.get("--h1-letter-spacing"), "0")
+expect_eq("Obsidian Light --list-marker-color", obs_light.get("--list-marker-color"), "var(--claude-text)")
+expect_eq("Obsidian Dark --list-marker-color", obs_dark.get("--list-marker-color"), "var(--claude-text)")
+
+for label, css_path in [
+    ("Typora base.css", repo / "typora/claude-like/base.css"),
+    ("Obsidian snippet", repo / "obsidian/claude-minimal/Claude for Minimal.css"),
+]:
+    txt = css_path.read_text(encoding="utf-8")
+    if "font-variant-ligatures: none" not in txt:
+        errors.append(f"{label}: missing 'font-variant-ligatures: none' for code/pre")
+    if '"Anthropic CJK Punctuation"' not in txt:
+        errors.append(f"{label}: missing 'Anthropic CJK Punctuation' @font-face")
 
 if errors:
     print("FAIL:", file=sys.stderr)

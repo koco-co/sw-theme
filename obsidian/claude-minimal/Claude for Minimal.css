@@ -6,9 +6,23 @@ Design tokens & visual specification: ../../DESIGN.md
 Use this as a CSS snippet while keeping Minimal as the active Obsidian theme.
 */
 
+@font-face {
+  font-family: "Anthropic CJK Punctuation";
+  src: local("HiraginoSansGB-W3"), local("Hiragino Sans GB W3"), local("HiraginoSans-W3"), local("YuGothic-Medium"), local("NotoSansCJKsc-Regular");
+  font-weight: 1 500;
+  unicode-range: U+2014, U+2026;
+}
+
+@font-face {
+  font-family: "Anthropic CJK Punctuation";
+  src: local("HiraginoSansGB-W6"), local("Hiragino Sans GB W6"), local("HiraginoSans-W6"), local("YuGothic-Bold"), local("NotoSansCJKsc-Bold"), local("NotoSansCJKsc-Regular");
+  font-weight: 501 1000;
+  unicode-range: U+2014, U+2026;
+}
+
 body {
   /* Self-contained font stacks matching Claude.ai Artifact viewer */
-  --claude-font-text: "Anthropic Serif Web", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+  --claude-font-text: "Anthropic CJK Punctuation", "Anthropic Serif Web", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
   --claude-font-heading: var(--claude-font-text);
   --claude-font-interface: "Anthropic Sans Web", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --claude-font-mono: "Anthropic Mono Web", "Anthropic Mono Variable", Menlo, Monaco, "SF Mono", Consolas, "Songti SC", "Noto Serif SC", monospace;
@@ -29,14 +43,16 @@ body {
 
   --claude-heading-numeric-variant: lining-nums tabular-nums;
   --claude-heading-font-features: "lnum" 1, "onum" 0;
-  --claude-content-line-height: 1.76;
+  --claude-content-line-height: 1.6;
 
-  --line-height: 1.76;
-  --line-height-normal: 1.76;
-  --p-spacing: 0.75rem;
+  --line-height: 1.6;
+  --line-height-normal: 1.6;
+  --p-spacing: 0.8em;
   --heading-spacing: 1.15em;
   --line-width: 680px;
   --file-line-width: 680px;
+  --hr-thickness: 1px;
+  --list-indent: 2.133em;
 
   /* Exact Claude Artifact heading scale at 15px base (22 / 18 / 16 / 16 / 14 / 14) */
   --h1-size: 1.467em;
@@ -45,6 +61,12 @@ body {
   --h4-size: 1.067em;
   --h5-size: 0.933em;
   --h6-size: 0.933em;
+  --h1-letter-spacing: 0;
+  --h2-letter-spacing: 0;
+  --h3-letter-spacing: 0;
+  --h4-letter-spacing: 0;
+  --h5-letter-spacing: 0;
+  --h6-letter-spacing: 0;
   --h1-line-height: 1.2;
   --h2-line-height: 1.47;
   --h3-line-height: 1.5;
@@ -189,6 +211,7 @@ body.theme-light.minimal-default-light {
   --text-code: var(--claude-inline-code-text);
   --text-bold: var(--claude-heading);
   --text-italic: var(--claude-text);
+  --list-marker-color: var(--claude-text);
 
   --checklist-done-color: var(--claude-text);
   --checkbox-color: var(--claude-checkbox);
@@ -348,6 +371,7 @@ body.theme-dark.minimal-default-dark {
   --text-code: var(--claude-inline-code-text);
   --text-bold: var(--claude-heading);
   --text-italic: var(--claude-text);
+  --list-marker-color: var(--claude-text);
 
   --checklist-done-color: var(--claude-text);
   --checkbox-color: var(--claude-checkbox);
@@ -637,13 +661,13 @@ select,
 }
 
 .markdown-rendered p {
-  margin-block: 0.75em;
+  margin-block: 0.8em;
 }
 
 .markdown-rendered ul,
 .markdown-rendered ol {
-  padding-inline-start: 2em;
-  margin-block: 0.5em 0.75em;
+  padding-inline-start: 2.133em;
+  margin-block: 0.5em 0.8em;
 }
 
 .markdown-rendered ol > li > ol {
@@ -655,8 +679,13 @@ select,
 }
 
 .markdown-rendered li {
-  margin-block: 0.22em;
-  padding-inline-start: 0.25em;
+  margin-block: 0.267em;
+  padding-inline-start: 0.533em;
+}
+
+.markdown-rendered .list-bullet::after,
+.markdown-source-view.mod-cm6 .list-bullet::after {
+  background-color: var(--claude-text) !important;
 }
 
 .markdown-rendered strong,
@@ -697,8 +726,8 @@ select,
 }
 
 .markdown-rendered h1 {
-  margin-block-start: 1.15em;
-  margin-block-end: 0.3em;
+  margin-block-start: 1.09em;
+  margin-block-end: 0.36em;
 }
 
 .markdown-rendered h2,
@@ -710,8 +739,8 @@ select,
 }
 
 .markdown-rendered h2 {
-  margin-block-start: 1.2em;
-  margin-block-end: 0.3em;
+  margin-block-start: 1.33em;
+  margin-block-end: 0.44em;
 }
 
 .markdown-rendered h3,
@@ -723,8 +752,8 @@ select,
 }
 
 .markdown-rendered h3 {
-  margin-block-start: 0.95em;
-  margin-block-end: 0.25em;
+  margin-block-start: 1.25em;
+  margin-block-end: 0.5em;
 }
 
 .markdown-rendered h4,
@@ -736,8 +765,8 @@ select,
 }
 
 .markdown-rendered h4 {
-  margin-block-start: 0.95em;
-  margin-block-end: 0.25em;
+  margin-block-start: 1.25em;
+  margin-block-end: 0.5em;
 }
 
 .markdown-rendered h5,
@@ -750,6 +779,11 @@ select,
   text-transform: none;
 }
 
+.markdown-rendered h5 {
+  margin-block-start: 1.43em;
+  margin-block-end: 0.57em;
+}
+
 .markdown-rendered h6,
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-6,
 .markdown-source-view.mod-cm6.is-live-preview .cm-header-6 {
@@ -759,6 +793,11 @@ select,
   color: var(--claude-muted);
   font-variant: normal;
   text-transform: none;
+}
+
+.markdown-rendered h6 {
+  margin-block-start: 1.43em;
+  margin-block-end: 0.57em;
 }
 
 /* Task list checkboxes: rounded 4px square, muted grey checked, no done strikethrough */
@@ -831,6 +870,7 @@ select,
   color: var(--claude-source-heading) !important;
   font-size: 1em !important;
   font-weight: 400 !important;
+  letter-spacing: 0 !important;
 }
 
 .markdown-source-view.mod-cm6:not(.is-live-preview) span.cm-hmd-frontmatter:not(.cm-atom):not(.cm-meta):not(.cm-number):not(.cm-def) {
@@ -896,12 +936,16 @@ select,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock * {
   font-family: var(--claude-font-code) !important;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
 }
 
 /* Inline code: #f2f2f2 soft chip, dark text, 4px radius */
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6.is-live-preview span.cm-inline-code {
   font-family: var(--claude-font-code) !important;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
   background-color: var(--claude-inline-code-bg) !important;
   color: var(--claude-inline-code-text) !important;
   border: 0 !important;
@@ -923,12 +967,42 @@ select,
   padding: 14px !important;
   font-size: 0.933em;
   line-height: 1.625;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
   box-shadow: none !important;
   margin: 0.75rem 0;
 }
 
+.markdown-rendered pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text):not(.language-txt),
+.markdown-rendered pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text):not(.language-txt) > code {
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
 .markdown-rendered pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text):not(.language-txt) {
   padding-top: 34px !important;
+  overflow-x: auto !important;
+}
+
+.markdown-rendered pre:not([class*="language-"]),
+.markdown-rendered pre.language-plain,
+.markdown-rendered pre.language-text,
+.markdown-rendered pre.language-txt,
+.markdown-rendered pre:not([class*="language-"]) > code,
+.markdown-rendered pre.language-plain > code,
+.markdown-rendered pre.language-text > code,
+.markdown-rendered pre.language-txt > code {
+  white-space: pre-wrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+.markdown-rendered pre:not([class*="language-"]),
+.markdown-rendered pre.language-plain,
+.markdown-rendered pre.language-text,
+.markdown-rendered pre.language-txt {
+  overflow-x: auto !important;
 }
 
 .markdown-rendered pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text):not(.language-txt)::before {
@@ -1502,9 +1576,12 @@ select:focus,
 /* Horizontal rules & links */
 .markdown-rendered hr,
 .markdown-source-view.mod-cm6 .cm-line hr {
-  border-color: var(--claude-border);
-  margin-block: 16px;
-  margin-inline: 6px;
+  height: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--claude-border) !important;
+  background-color: transparent !important;
+  margin-block: 24px !important;
+  margin-inline: 6px !important;
 }
 
 .markdown-rendered a,
@@ -1710,7 +1787,24 @@ select:focus,
   font-family: var(--claude-font-interface) !important;
 }
 
-/* Math */
+/* Math (aligned to Claude KaTeX visual height and spacing) */
+.markdown-rendered .math-inline mjx-container,
+.markdown-source-view.mod-cm6 .math-inline mjx-container {
+  font-size: 1.12em !important;
+}
+
+.markdown-rendered .math-block,
+.markdown-source-view.mod-cm6 .math-block {
+  display: flow-root;
+  margin-block: 1.25em;
+}
+
+.markdown-rendered .math-block mjx-container[display="true"],
+.markdown-source-view.mod-cm6 .math-block mjx-container[display="true"] {
+  font-size: 1.11em !important;
+  margin-block: 0.25em !important;
+}
+
 .math-block,
 .markdown-rendered mjx-container,
 .markdown-source-view.mod-cm6 .math-block {

@@ -27,35 +27,39 @@
 
 | 语义角色 | CSS Token（Typora / Obsidian） | 字体栈（按优先级） | 用途 |
 | --- | --- | --- | --- |
-| 正文与标题 | `--font-body` / `--claude-font-text` | `"Anthropic Serif Web", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif` | 预览态文档正文、H1–H6、表格、引用 |
+| 正文与标题 | `--font-body` / `--claude-font-text` | `"Anthropic CJK Punctuation", "Anthropic Serif Web", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif` | 预览态文档正文、H1–H6、表格、引用 |
 | 外部 UI | `--font-ui` / `--claude-font-interface` | `"Anthropic Sans Web", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` | 侧边栏、标签页、顶栏/工具栏、按钮、弹窗、菜单、状态栏、Properties/Frontmatter、代码块语言标签、Mermaid 节点文字 |
 | 等宽代码 | `--font-mono` / `--claude-font-code` | `"Anthropic Mono Web", "Anthropic Mono Variable", Menlo, Monaco, "SF Mono", Consolas, "Songti SC", "Noto Serif SC", monospace` | 行内代码、代码块、源码视图全文与行号槽 |
 
 > **约束**：
 > - 中文正文优先 `Songti SC`（macOS 预装，与 Claude 实测 `--font-cjk-serif-sc` 顺序一致），以 `Noto Serif SC` 兜底（由安装脚本分发）。
+> - 通过 `Anthropic CJK Punctuation` `@font-face`（`unicode-range: U+2014, U+2026`，分别映射 `HiraginoSansGB-W3/W6` 与 `NotoSansCJKsc`）确保破折号 `—` 与省略号 `…` 保持全角宽度。
+> - 仓库随附的 `fonts/anthropic/*.ttf` 目前为 Regular-400 单字重静态提取文件（无 `fvar`），故保持 `font-synthesis-weight: auto`；如需真实多字重且开源可分发的替代方案，见 `README.md` / 后续字体替换评估。
 > - Obsidian snippet 直接声明并强制应用以上字体栈，确保任意 Vault 开箱即用；**禁止**将侧边栏、标签页、面包屑、工具栏等外壳 UI 误指向衬线体。
 > - 代码与源码内中文回退 `"Songti SC", "Noto Serif SC"`，保证 `"报告.pdf"`、`` `入.pdf 出.pdf` `` 等中英混排协调。
+> - 代码语境（`code` / `pre`）显式禁用连字：`font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0;`。
 
 ### 2.2 字号、字重与行高层级
 
-基准正文字号：Typora 与 Obsidian 均对齐 Claude Artifact 实测 `15px`（`--cds-font-size-prose: 0.9375rem`，行高 `1.65rem` = `26.4px` → `1.76`）。
+基准正文字号：Typora 与 Obsidian 均对齐 Claude Artifact 实测 `15px`（`--cds-font-size-prose: 0.9375rem`）；`.font-claude-response-body` 实测正文行高 `24px`（`1.6`），`grid gap-3` 为 `12px`。
 
 | 元素 | 字号（15px 基准） | 字重 | 行高 | 上间距 | 下间距 | 其他 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 正文（Body / `p`） | `1em`（`15px`） | `400` | `1.76` | `0.75em` | `0.75em` | `letter-spacing: 0` |
-| H1 | `1.467em`（`22px`） | `600` | `1.2` | `1.15em` | `0.3em` | 禁止 `oldstyle-nums` |
-| H2 | `1.2em`（`18px`） | `600` | `1.47` | `1.2em` | `0.3em` | 等高数字 |
-| H3 | `1.067em`（`16px`） | `600` | `1.5` | `0.95em` | `0.25em` | 等高数字 |
-| H4 | `1.067em`（`16px`） | `600` | `1.5` | `0.95em` | `0.25em` | 等高数字 |
-| H5 | `0.933em`（`14px`） | `600` | `1.43` | `0.9em` | `0.2em` | 禁用 `small-caps` |
-| H6 | `0.933em`（`14px`） | `600` | `1.43` | `0.9em` | `0.2em` | 次要灰文字（`#666666`），禁用 `small-caps` |
+| 正文（Body / `p`） | `1em`（`15px`） | `400` | `1.6` | `0.8em` | `0.8em` | `letter-spacing: 0` |
+| H1 | `1.467em`（`22px`） | `600` | `1.2` | `1.09em`（`24px`） | `0.36em`（`8px`） | 禁止 `oldstyle-nums` |
+| H2 | `1.2em`（`18px`） | `600` | `1.47` | `1.33em`（`24px`） | `0.44em`（`8px`） | 等高数字 |
+| H3 | `1.067em`（`16px`） | `600` | `1.5` | `1.25em`（`20px`） | `0.5em`（`8px`） | 等高数字 |
+| H4 | `1.067em`（`16px`） | `600` | `1.5` | `1.25em`（`20px`） | `0.5em`（`8px`） | 等高数字 |
+| H5 | `0.933em`（`14px`） | `600` | `1.43` | `1.43em`（`20px`） | `0.57em`（`8px`） | 禁用 `small-caps` |
+| H6 | `0.933em`（`14px`） | `600` | `1.43` | `1.43em`（`20px`） | `0.57em`（`8px`） | 次要灰文字（`#666666`），禁用 `small-caps` |
 | 加粗（`strong` / `b`） | 继承 | `600` | 继承 | — | — | 使用标题主色（`#191919`） |
 | 表格（`th` / `td`） | `0.933em`（`14px`） | `600` / `400` | `1.7` | — | — | 衬线体，等高数字 |
-| 行内代码（Inline Code） | `0.9em` | `400` | `1.2` | — | — | 不加粗、不染红 |
-| 代码块（Code Block） | `0.933em`（`14px`） | `400` | `1.625` | `0.75rem` | `0.75rem` | — |
+| 行内代码（Inline Code） | `0.9em` | `400` | `1.2` | — | — | 不加粗、不染红、禁用连字 |
+| 代码块（Code Block） | `0.933em`（`14px`） | `400` | `1.625` | `0.75rem` | `0.75rem` | 禁用连字 |
 | 代码块语言标签 | `0.75rem`（`12px`） | `400` | `1.2` | — | — | 无衬线 UI 字体 |
+| 数学公式（MathJax） | 行内 `1.12em` / 块级 Obsidian `1.11em`、Typora `1.12em` | `400` | 引擎默认 | — | — | 对齐 Claude KaTeX 视觉高度 |
 | 脚注（Footnotes） | `0.875em` | `400` | `1.65` | — | — | 次要灰文字（`#666666`） |
-| 源码态全文 | `0.8em`（`12px`） | `400` | `1.833`（`22px`） | — | — | 全等宽，行号槽 `12px` |
+| 源码态全文 | `0.8em`（`12px`） | `400` | `1.833`（`22px`） | — | — | 全等宽，行号槽 `12px`，字距 `0` |
 
 **数字排版约束**：正文、标题、表格统一使用 `font-variant-numeric: lining-nums tabular-nums;`（`font-feature-settings: "lnum" 1, "onum" 0;`），严禁开启 `oldstyle-nums`。
 
@@ -170,19 +174,21 @@
 
 ### 5.2 列表、任务列表与引用
 
-- 无序/有序列表左缩进 `2em`（`flex` 垂直节奏间距 `0.25em`），有序列表三级嵌套依次为数字 / 小写字母 / 小写罗马。
+- 无序/有序列表左缩进 `2.133em`（`32px`），列表项内边距 `0.533em`（`8px`），行间 `0.267em`（`4px`），底部外边距 `0.8em`（`12px`）；有序列表三级嵌套依次为数字 / 小写字母 / 小写罗马。
+- 无序列表圆点与正文同色（`currentColor`，浅色 `#191919` / 深色 `#eeeeee`）；Obsidian 须显式覆盖 `--list-marker-color`。
 - 任务列表复选框：`14px × 14px` 圆角方形（`4px` 圆角），未勾选 `1px solid #d1d1d1` 透明底，已勾选 `#d1d1d1` 填底 + 白色对勾（浅色实测）；已勾选项正文保持正常文字色，不添加删除线。
 - 引用块（`blockquote`）：左侧 `4px solid #e6e6e6`（`border-neutral-800/10`）、**无背景色、无圆角**、左缩进 `0.5em`、内边距 `0 0 0 1em`，文字取次要灰 `#666666`。
 
 ### 5.3 行内代码（Inline Code）
 
-- 统一采用 `#f2f2f2` 浅灰底 + `#191919` 深炭字 + `4px` 圆角 + `1px 4px` 内边距 + `0.9em` 字号 + 无边框。
+- 统一采用 `#f2f2f2` 浅灰底 + `#191919` 深炭字 + `4px` 圆角 + `1px 4px` 内边距 + `0.9em` 字号 + 无边框，禁用连字。
 - 仅在阅读态与 Live Preview 中显示背景芯片；**源码模式（非 Live Preview）**下保持无背景纯等宽文本。
 
 ### 5.4 代码块（Fenced Code Block）
 
-- 容器：纯白底（浅色 `#ffffff`）+ `1px solid #ebebeb` 细边框 + `12px` 圆角 + 无阴影，外边距 `0.75rem 0`。
+- 容器：纯白底（浅色 `#ffffff`）+ `1px solid #ebebeb` 细边框 + `12px` 圆角 + 无阴影，外边距 `0.75rem 0`，禁用连字。
 - 内边距：`14px`（带 `lang` 标签时头部 `14px 14px 0`，Typora `padding-top: 34px`，左上角 `top: 10px; left: 14px` 显示 `12px` 无衬线次要灰语言标签）。
+- 换行策略（对齐 Claude 实测）：有语言标记的代码块使用 `white-space: pre` + `overflow-x: auto`（横向滚动不折行）；无语言标记纯文本块使用 `white-space: pre-wrap; word-break: normal; overflow-wrap: normal; overflow-x: auto;`（仅词/中文边界换行，不断开长连续 token）。
 - 嵌套重置：代码块内的 `code` / `pre` 必须清零 `background`、`border`、`padding` 与 `margin`。
 - Obsidian CM6 Live Preview 通过 `.HyperMD-codeblock` 逐行绘制 `border-inline`，仅在 `.HyperMD-codeblock-begin` / `.HyperMD-codeblock-end` 绘制上下边框与 `12px` 圆角。
 
@@ -195,7 +201,7 @@
 
 ### 5.6 分割线与 Frontmatter / Properties
 
-- `hr`：`1px` 实线，`#ebebeb`，上下外边距 `16px`，左右微缩 `6px`。
+- `hr`：`1px` 实线，`#ebebeb`（Obsidian 显式覆盖 `--hr-thickness: 1px`），上下外边距 `24px`（`my-3` + `gap-3`），左右微缩 `6px`。
 - Frontmatter（Typora `pre.md-meta-block`）与 Properties（Obsidian `.metadata-container`）：对齐 Claude 无框设计——**无背景、无边框、无圆角、无阴影**；Obsidian 以两列键值形式呈现（左列无衬线 `12px` 次要灰首字母大写键名，右列无衬线 `14px`–`15px` 正文色值，标签去芯片背景）。
 
 ### 5.7 Callout（Obsidian）与不支持标签

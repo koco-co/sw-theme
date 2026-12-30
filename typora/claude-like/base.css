@@ -25,6 +25,20 @@
 }
 
 @font-face {
+    font-family: "Anthropic CJK Punctuation";
+    src: local("HiraginoSansGB-W3"), local("Hiragino Sans GB W3"), local("HiraginoSans-W3"), local("YuGothic-Medium"), local("NotoSansCJKsc-Regular");
+    font-weight: 1 500;
+    unicode-range: U+2014, U+2026;
+}
+
+@font-face {
+    font-family: "Anthropic CJK Punctuation";
+    src: local("HiraginoSansGB-W6"), local("Hiragino Sans GB W6"), local("HiraginoSans-W6"), local("YuGothic-Bold"), local("NotoSansCJKsc-Bold"), local("NotoSansCJKsc-Regular");
+    font-weight: 501 1000;
+    unicode-range: U+2014, U+2026;
+}
+
+@font-face {
     font-family: "Anthropic Mono Web";
     src: url("./fonts/AnthropicMonoWeb.ttf") format("truetype");
     font-weight: 400;
@@ -33,7 +47,7 @@
 }
 
 :root {
-    --font-body: "Anthropic Serif Web", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+    --font-body: "Anthropic CJK Punctuation", "Anthropic Serif Web", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
     --font-ui: "Anthropic Sans Web", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "Anthropic Mono Web", "Anthropic Mono Variable", Menlo, Monaco, "SF Mono", Consolas, "Songti SC", "Noto Serif SC", monospace;
     --table-alt-color: transparent;
@@ -66,7 +80,7 @@ body {
     font-family: var(--font-body);
     color: var(--text-color);
     background-color: var(--bg-color);
-    line-height: 1.76;
+    line-height: 1.6;
     letter-spacing: 0;
     font-weight: 400;
 }
@@ -170,36 +184,36 @@ h6 code {
 h1 {
     font-size: 1.467em;
     line-height: 1.2;
-    margin-top: 1.15em;
-    margin-bottom: 0.3em;
+    margin-top: 1.09em;
+    margin-bottom: 0.36em;
 }
 
 h2 {
     font-size: 1.2em;
     line-height: 1.47;
-    margin-top: 1.2em;
-    margin-bottom: 0.3em;
+    margin-top: 1.33em;
+    margin-bottom: 0.44em;
 }
 
 h3 {
     font-size: 1.067em;
     line-height: 1.5;
-    margin-top: 0.95em;
-    margin-bottom: 0.25em;
+    margin-top: 1.25em;
+    margin-bottom: 0.5em;
 }
 
 h4 {
     font-size: 1.067em;
     line-height: 1.5;
-    margin-top: 0.95em;
-    margin-bottom: 0.25em;
+    margin-top: 1.25em;
+    margin-bottom: 0.5em;
 }
 
 h5 {
     font-size: 0.933em;
     line-height: 1.43;
-    margin-top: 0.9em;
-    margin-bottom: 0.2em;
+    margin-top: 1.43em;
+    margin-bottom: 0.57em;
     font-variant: normal;
     text-transform: none;
 }
@@ -207,8 +221,8 @@ h5 {
 h6 {
     font-size: 0.933em;
     line-height: 1.43;
-    margin-top: 0.9em;
-    margin-bottom: 0.2em;
+    margin-top: 1.43em;
+    margin-bottom: 0.57em;
     color: var(--control-text-color);
     font-variant: normal;
     text-transform: none;
@@ -221,7 +235,7 @@ ul,
 ol,
 dl,
 table {
-    margin: 0.75em 0;
+    margin: 0.8em 0;
 }
 
 strong,
@@ -262,7 +276,7 @@ section.footnotes,
 hr {
     height: 1px;
     padding: 0;
-    margin: 16px 6px;
+    margin: 24px 6px;
     background-color: var(--border-color);
     border: 0 none;
     overflow: hidden;
@@ -277,8 +291,8 @@ li p.first {
 
 ul,
 ol {
-    padding-left: 2em;
-    margin: 0.5em 0 0.75em;
+    padding-left: 2.133em;
+    margin: 0.5em 0 0.8em;
 }
 
 ol > li > ol {
@@ -290,8 +304,8 @@ ol > li > ol > li > ol {
 }
 
 li {
-    padding-left: 0.25em;
-    margin: 0.22em 0;
+    padding-left: 0.533em;
+    margin: 0.267em 0;
 }
 
 li > ol,
@@ -498,6 +512,8 @@ table th strong {
 code,
 tt {
     font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    font-feature-settings: "calt" 0, "liga" 0;
     border: 0;
     background-color: var(--inline-code-bg-color);
     color: var(--inline-code-color);
@@ -533,6 +549,8 @@ div.code-tooltip-content,
 pre.md-fences {
     position: relative;
     font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    font-feature-settings: "calt" 0, "liga" 0;
     border: 1px solid var(--code-border-color);
     background-color: var(--code-bg-color);
     color: var(--code-text-color);
@@ -546,6 +564,21 @@ pre.md-fences {
 
 pre.md-fences[lang]:not([lang=""]) {
     padding-top: 34px;
+}
+
+#write pre.md-fences.mock-cm[lang]:not([lang=""]) {
+    white-space: pre;
+    overflow-x: auto;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+#write pre.md-fences.mock-cm:not([lang]),
+#write pre.md-fences.mock-cm[lang=""] {
+    white-space: pre-wrap;
+    overflow-x: auto;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 pre.md-fences[lang]:not([lang=""])::before {
@@ -700,12 +733,23 @@ pre.md-fences[lang]:not([lang=""])::before {
     color: var(--code-selector-color) !important;
 }
 
-/* Math */
-.md-inline-math,
-.md-inline-math .MathJax,
-.md-inline-math .MathJax_SVG,
+/* Math (match Claude KaTeX visual scale against Typora MathJax 4 SVG) */
+.md-inline-math-container mjx-container,
 .md-inline-math mjx-container {
-    font-size: 1.04em !important;
+    zoom: 1 !important;
+    font-size: 1.12em !important;
+}
+
+.md-math-block,
+.mathjax-block {
+    margin: 1.25em 0;
+}
+
+.md-math-block mjx-container,
+.mathjax-block mjx-container,
+.md-fences-math mjx-container {
+    zoom: 1 !important;
+    font-size: 1.12em !important;
 }
 
 .mathjax-block > .code-tooltip {
