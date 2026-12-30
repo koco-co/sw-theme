@@ -358,6 +358,21 @@ for label, css_path in [
         errors.append(f"{label}: missing 'font-variant-ligatures: none' for code/pre")
     if '"Anthropic CJK Punctuation"' not in txt:
         errors.append(f"{label}: missing 'Anthropic CJK Punctuation' @font-face")
+    if "list-style-type: decimal" not in txt:
+        errors.append(f"{label}: missing nested ordered list decimal rule")
+
+obs_txt = (repo / "obsidian/claude-minimal/Claude for Minimal.css").read_text(encoding="utf-8")
+for needle, desc in [
+    ("grid-template-columns: subgrid", "Properties subgrid alignment"),
+    ("path.pele-marker", "Mermaid pele arrow marker override"),
+    ("path:not(.pele-marker)", "Mermaid pele edge stroke override"),
+]:
+    if needle not in obs_txt:
+        errors.append(f"Obsidian snippet: missing {desc} ('{needle}')")
+
+ty_txt = (repo / "typora/claude-like/base.css").read_text(encoding="utf-8")
+if "sup.md-footnote" not in ty_txt or "list-style-type: disc" not in ty_txt:
+    errors.append("Typora base.css: missing sup.md-footnote reset or nested ul disc rule")
 
 if errors:
     print("FAIL:", file=sys.stderr)

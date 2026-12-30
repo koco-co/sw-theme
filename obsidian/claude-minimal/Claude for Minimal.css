@@ -53,6 +53,9 @@ body {
   --file-line-width: 680px;
   --hr-thickness: 1px;
   --list-indent: 2.133em;
+  --indentation-guide-width: 0px;
+  --indentation-guide-color: transparent;
+  --indentation-guide-color-active: transparent;
 
   /* Exact Claude Artifact heading scale at 15px base (22 / 18 / 16 / 16 / 14 / 14) */
   --h1-size: 1.467em;
@@ -670,12 +673,9 @@ select,
   margin-block: 0.5em 0.8em;
 }
 
-.markdown-rendered ol > li > ol {
-  list-style-type: lower-alpha;
-}
-
+.markdown-rendered ol > li > ol,
 .markdown-rendered ol > li > ol > li > ol {
-  list-style-type: lower-roman;
+  list-style-type: decimal;
 }
 
 .markdown-rendered li {
@@ -704,9 +704,24 @@ select,
 }
 
 .markdown-rendered section.footnotes {
-  color: var(--claude-muted);
-  font-size: 0.875em;
-  line-height: 1.65;
+  color: var(--claude-text);
+  font-size: 1em;
+  line-height: 1.6;
+}
+
+.markdown-rendered section.footnotes hr {
+  display: none !important;
+}
+
+.markdown-rendered sup.footnote-ref a,
+.markdown-rendered a.footnote-link {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-decoration-color: var(--claude-link-underline);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  background: transparent;
+  padding: 0;
 }
 
 /* Heading scale & spacing (matches Claude Artifact preview 22 / 18 / 16 / 16 / 14 / 14) */
@@ -790,7 +805,7 @@ select,
   font-size: var(--h6-size);
   font-weight: var(--h6-weight);
   line-height: var(--h6-line-height);
-  color: var(--claude-muted);
+  color: var(--claude-heading);
   font-variant: normal;
   text-transform: none;
 }
@@ -1116,6 +1131,13 @@ select,
   border: 0 !important;
   border-radius: 6px;
   font-family: var(--claude-font-interface) !important;
+  opacity: 0;
+  transition: opacity var(--claude-transition);
+}
+
+.markdown-rendered pre:hover .copy-code-button,
+.markdown-rendered .copy-code-button:focus-visible {
+  opacity: 1;
 }
 
 .markdown-rendered .copy-code-button:hover {
@@ -1281,20 +1303,21 @@ select,
   color: var(--claude-code-punct) !important;
 }
 
-/* Properties / Frontmatter: borderless 2-column Claude metadata grid */
+/* Properties / Frontmatter: borderless 2-column Claude metadata subgrid */
 .markdown-preview-view .metadata-container,
 .markdown-source-view.mod-cm6 .metadata-container {
+  --metadata-label-width: auto;
   position: relative;
-  margin: 0.5rem 0 1.5rem;
-  padding: 0;
+  margin: 1.6em 0 2.4em !important;
+  padding: 0 !important;
   background: transparent !important;
   border: 0 !important;
   border-radius: 0;
   box-shadow: none !important;
   color: var(--claude-text);
-  font-family: var(--claude-font-interface);
-  font-size: 0.933em;
-  line-height: 1.5;
+  font-family: var(--claude-font-interface) !important;
+  font-size: 1em !important;
+  line-height: 1.6;
   text-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -1311,6 +1334,14 @@ select,
   display: none;
 }
 
+.metadata-container .metadata-properties {
+  display: grid !important;
+  grid-template-columns: 4.5em minmax(0, 1fr) !important;
+  column-gap: 32px !important;
+  row-gap: 16px !important;
+  align-items: center !important;
+}
+
 .metadata-container .metadata-properties-heading {
   margin: 0 0 0.5rem;
   padding-bottom: 0.25rem;
@@ -1324,18 +1355,41 @@ select,
 
 .metadata-container .metadata-property {
   --metadata-label-background-hover: transparent;
-  margin-bottom: 0.6rem;
+  display: grid !important;
+  grid-template-columns: subgrid !important;
+  grid-column: 1 / -1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
   color: inherit;
-  align-items: baseline;
+  align-items: center !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.metadata-container .metadata-property:hover,
+.metadata-container .metadata-property:focus-within,
+.metadata-container .metadata-property.is-focused {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
 }
 
 .metadata-container .metadata-property-key {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--claude-radius-sm);
   box-shadow: none;
   font-family: var(--claude-font-interface) !important;
-  font-size: 0.75rem;
+  font-size: 0.8em !important;
   color: var(--claude-muted);
   text-transform: capitalize;
   transition:
@@ -1348,9 +1402,14 @@ select,
 }
 
 .metadata-container .metadata-property-key-input {
+  width: 100% !important;
+  min-width: 0 !important;
+  field-sizing: content;
+  padding: 0 !important;
   color: var(--claude-muted) !important;
   font-family: var(--claude-font-interface) !important;
-  font-size: 0.75rem;
+  font-size: 1em !important;
+  line-height: 1.6 !important;
   text-transform: capitalize !important;
 }
 
@@ -1363,12 +1422,44 @@ select,
   box-shadow: none;
 }
 
-.metadata-container .metadata-property-value,
-.metadata-container .metadata-property-value input,
-.metadata-container .metadata-property-value .metadata-input-longtext {
+.metadata-container .metadata-property-value {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
   color: var(--claude-text);
   font-family: var(--claude-font-interface) !important;
-  font-size: 0.933em;
+  font-size: 1em !important;
+  line-height: 1.6 !important;
+}
+
+.metadata-container .metadata-property-value input,
+.metadata-container .metadata-property-value .metadata-input-longtext,
+.metadata-container .metadata-property-value .date-input,
+.metadata-container .metadata-property-value .date-input-segment,
+.metadata-container .metadata-property-value .date-input-literal,
+.metadata-container .metadata-property-value .multi-select-container,
+.metadata-container .metadata-property-value .multi-select-pill,
+.metadata-container .metadata-property-value .multi-select-pill-content {
+  color: var(--claude-text) !important;
+  font-family: var(--claude-font-interface) !important;
+  font-size: 1em !important;
+  line-height: 1.6 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.metadata-container .metadata-property-value > .clickable-icon {
+  display: none !important;
+}
+
+.metadata-container .metadata-property:hover .metadata-property-value > .clickable-icon {
+  display: inline-flex !important;
+  margin-inline-start: 6px;
 }
 
 .metadata-container .metadata-property-key-input,
@@ -1603,13 +1694,13 @@ select:focus,
 
 /* Blockquotes: borderless transparent, 4px neutral left bar */
 .markdown-rendered blockquote {
-  --list-indent: 1.5em;
+  --list-indent: 1.33em;
   color: var(--blockquote-color);
   border-inline-start: var(--claude-quote-border-width) solid var(--blockquote-border-color);
   background-color: transparent;
   border-radius: 0;
-  margin: 0.75em 0 0.75em 0.5em;
-  padding: 0 0 0 1em;
+  margin: 0.8em 0 0.8em 8px;
+  padding: 0 0 0 16px;
 }
 
 .markdown-rendered blockquote > :first-child {
@@ -1625,13 +1716,13 @@ select:focus,
 }
 
 .markdown-rendered blockquote > p + p {
-  margin-top: 0.75em;
+  margin-top: 0.8em;
 }
 
 .markdown-rendered blockquote ol,
 .markdown-rendered blockquote ul {
   margin: 0.5em 0;
-  padding-inline-start: 1.5em !important;
+  padding-inline-start: 1.33em !important;
 }
 
 .markdown-rendered blockquote li > p {
@@ -1682,7 +1773,7 @@ select:focus,
   border-collapse: collapse;
   border: 0 !important;
   background-color: transparent !important;
-  margin: 0.75em 0 1.25em;
+  margin: 0.8em 0 1.6em;
   font-size: 0.933em;
   line-height: 1.7;
 }
@@ -1767,16 +1858,18 @@ select:focus,
 
 .markdown-rendered .mermaid svg .flowchart-link,
 .markdown-rendered .mermaid svg .edgePath path,
-.markdown-rendered .mermaid svg.pele path.pele-edge {
+.markdown-rendered .mermaid svg.pele path.pele-edge,
+.markdown-rendered .mermaid svg.pele path:not(.pele-marker) {
   stroke: var(--claude-mermaid-edge) !important;
   stroke-width: 1px !important;
 }
 
 .markdown-rendered .mermaid svg .arrowheadPath,
 .markdown-rendered .mermaid svg .marker,
-.markdown-rendered .mermaid svg.pele marker path {
+.markdown-rendered .mermaid svg.pele marker path,
+.markdown-rendered .mermaid svg.pele path.pele-marker {
   fill: var(--claude-mermaid-edge) !important;
-  stroke: var(--claude-mermaid-edge) !important;
+  stroke: none !important;
 }
 
 .markdown-rendered .mermaid svg .nodeLabel,

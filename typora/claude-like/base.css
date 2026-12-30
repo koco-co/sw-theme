@@ -106,13 +106,13 @@ body {
     margin-top: 16px;
 }
 
-/* Frontmatter (matches Claude borderless minimal header metadata) */
+/* Frontmatter (Typora emits a single plain-text node, so pure CSS cannot form a 2-column grid) */
 #write pre.md-meta-block {
-    padding: 0 0 1.25rem;
-    margin: 0 0 0.75rem !important;
+    padding: 0;
+    margin: 0 0 36px !important;
     font-family: var(--font-ui);
-    font-size: 0.875em;
-    line-height: 1.85;
+    font-size: 0.933em;
+    line-height: 1.75;
     background-color: transparent;
     border: 0;
     border-radius: 0;
@@ -223,7 +223,7 @@ h6 {
     line-height: 1.43;
     margin-top: 1.43em;
     margin-bottom: 0.57em;
-    color: var(--control-text-color);
+    color: var(--heading-color);
     font-variant: normal;
     text-transform: none;
 }
@@ -256,9 +256,10 @@ s {
 .footnotes,
 section.footnotes,
 .md-def-footnote {
-    color: var(--control-text-color);
-    font-size: 0.875em;
-    line-height: 1.65;
+    color: var(--text-color);
+    font-size: 1em;
+    line-height: 1.6;
+    opacity: 1;
 }
 
 .md-def-name {
@@ -267,9 +268,19 @@ section.footnotes,
     font-size: 0.875em;
 }
 
-.md-footnote {
+sup.md-footnote {
     color: var(--link-color);
     background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+}
+
+sup.md-footnote a {
+    color: var(--link-color);
+    text-decoration: underline;
+    text-decoration-color: var(--link-underline-color);
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
 }
 
 /* Horizontal rule */
@@ -295,12 +306,16 @@ ol {
     margin: 0.5em 0 0.8em;
 }
 
-ol > li > ol {
-    list-style-type: lower-alpha;
+ul,
+ul ul,
+ul ul ul {
+    list-style-type: disc;
 }
 
+ol,
+ol > li > ol,
 ol > li > ol > li > ol {
-    list-style-type: lower-roman;
+    list-style-type: decimal;
 }
 
 li {
@@ -383,8 +398,8 @@ ol:last-child {
 blockquote {
     border-left: 4px solid var(--quote-border-color);
     background-color: var(--quote-bg-color);
-    margin: 0.75em 0 0.75em 0.5em;
-    padding: 0 0 0 1em;
+    margin: 0.8em 0 0.8em 8px;
+    padding: 0 0 0 16px;
     color: var(--quote-text-color);
     border-radius: 0;
 }
@@ -401,7 +416,12 @@ blockquote > p + p,
 blockquote > ul,
 blockquote > ol,
 blockquote > blockquote {
-    margin-top: 0.75em;
+    margin-top: 0.8em;
+}
+
+blockquote > ul,
+blockquote > ol {
+    padding-left: 1.33em;
 }
 
 blockquote blockquote {
@@ -414,8 +434,8 @@ blockquote blockquote {
     border-left: 4px solid var(--quote-border-color);
     background-color: transparent;
     border-radius: 0;
-    margin: 0.75em 0 0.75em 0.5em;
-    padding: 0 0 0 1em;
+    margin: 0.8em 0 0.8em 8px;
+    padding: 0 0 0 16px;
     color: var(--quote-text-color);
 }
 
@@ -435,6 +455,10 @@ blockquote blockquote {
 }
 
 /* Tables: horizontal hairlines only, respect column alignment */
+#write .md-table-fig {
+    margin: 0.8em 0 1.6em;
+}
+
 table {
     padding: 0;
     width: 100%;
@@ -443,7 +467,7 @@ table {
     border-bottom: 0;
     background-color: transparent;
     word-break: initial;
-    margin: 0.75em 0 1.25em;
+    margin: 0.8em 0 1.6em;
     font-size: 0.933em;
     line-height: 1.7;
 }

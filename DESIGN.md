@@ -51,14 +51,14 @@
 | H3 | `1.067em`（`16px`） | `600` | `1.5` | `1.25em`（`20px`） | `0.5em`（`8px`） | 等高数字 |
 | H4 | `1.067em`（`16px`） | `600` | `1.5` | `1.25em`（`20px`） | `0.5em`（`8px`） | 等高数字 |
 | H5 | `0.933em`（`14px`） | `600` | `1.43` | `1.43em`（`20px`） | `0.57em`（`8px`） | 禁用 `small-caps` |
-| H6 | `0.933em`（`14px`） | `600` | `1.43` | `1.43em`（`20px`） | `0.57em`（`8px`） | 次要灰文字（`#666666`），禁用 `small-caps` |
+| H6 | `0.933em`（`14px`） | `600` | `1.43` | `1.43em`（`20px`） | `0.57em`（`8px`） | 主文字色（`#191919`），禁用 `small-caps` |
 | 加粗（`strong` / `b`） | 继承 | `600` | 继承 | — | — | 使用标题主色（`#191919`） |
 | 表格（`th` / `td`） | `0.933em`（`14px`） | `600` / `400` | `1.7` | — | — | 衬线体，等高数字 |
 | 行内代码（Inline Code） | `0.9em` | `400` | `1.2` | — | — | 不加粗、不染红、禁用连字 |
 | 代码块（Code Block） | `0.933em`（`14px`） | `400` | `1.625` | `0.75rem` | `0.75rem` | 禁用连字 |
 | 代码块语言标签 | `0.75rem`（`12px`） | `400` | `1.2` | — | — | 无衬线 UI 字体 |
 | 数学公式（MathJax） | 行内 `1.12em` / 块级 Obsidian `1.11em`、Typora `1.12em` | `400` | 引擎默认 | — | — | 对齐 Claude KaTeX 视觉高度 |
-| 脚注（Footnotes） | `0.875em` | `400` | `1.65` | — | — | 次要灰文字（`#666666`） |
+| 脚注（Footnotes） | `1em`（`15px`） | `400` | `1.6` | — | — | 主文字色、无顶线、行内 `sup` 无灰底徽章 |
 | 源码态全文 | `0.8em`（`12px`） | `400` | `1.833`（`22px`） | — | — | 全等宽，行号槽 `12px`，字距 `0` |
 
 **数字排版约束**：正文、标题、表格统一使用 `font-variant-numeric: lining-nums tabular-nums;`（`font-feature-settings: "lnum" 1, "onum" 0;`），严禁开启 `oldstyle-nums`。
@@ -170,14 +170,14 @@
 - 加粗（`strong` / `b`）使用 `600` 半粗与标题主色（`#191919`）。
 - 链接保持正文主色 `#191919`，细下划线（`1px`、`text-underline-offset: 2px`、`rgba(25, 25, 25, 0.40)`），悬停过渡至 `currentColor`。
 - 删除线（`del` / `s`）文字与划线均使用次要灰（`#666666`）。
-- 脚注区域（`.footnotes` / `section.footnotes`）弱化为 `0.875em`、次要灰 `#666666`。
+- 脚注区域（`.footnotes` / `section.footnotes`）对齐正文：`1em`、`line-height: 1.6`、主文字色、无顶线；行内角标 `sup` 仅保留细下划线数字，不使用灰底徽章。
 
 ### 5.2 列表、任务列表与引用
 
-- 无序/有序列表左缩进 `2.133em`（`32px`），列表项内边距 `0.533em`（`8px`），行间 `0.267em`（`4px`），底部外边距 `0.8em`（`12px`）；有序列表三级嵌套依次为数字 / 小写字母 / 小写罗马。
+- 无序/有序列表左缩进 `2.133em`（`32px`），列表项内边距 `0.533em`（`8px`），行间 `0.267em`（`4px`），底部外边距 `0.8em`（`12px`）。对齐 Claude 实测：**全部层级无序列表均使用实心圆点 `disc`**，**全部层级有序列表均使用数字 `decimal`**。
 - 无序列表圆点与正文同色（`currentColor`，浅色 `#191919` / 深色 `#eeeeee`）；Obsidian 须显式覆盖 `--list-marker-color`。
 - 任务列表复选框：`14px × 14px` 圆角方形（`4px` 圆角），未勾选 `1px solid #d1d1d1` 透明底，已勾选 `#d1d1d1` 填底 + 白色对勾（浅色实测）；已勾选项正文保持正常文字色，不添加删除线。
-- 引用块（`blockquote`）：左侧 `4px solid #e6e6e6`（`border-neutral-800/10`）、**无背景色、无圆角**、左缩进 `0.5em`、内边距 `0 0 0 1em`，文字取次要灰 `#666666`。
+- 引用块（`blockquote`）：左侧 `4px solid #e6e6e6`（`border-neutral-800/10`）、**无背景色、无圆角**、左缩进 `8px`、内边距 `0 0 0 16px`、内部列表缩进 `1.33em`，文字取次要灰 `#666666`。
 
 ### 5.3 行内代码（Inline Code）
 
@@ -194,7 +194,7 @@
 
 ### 5.5 表格（Table）
 
-- 宽度 `100%`，`border-collapse: collapse`，背景透明，字号 `0.933em`（`14px`），行高 `1.7`。
+- 宽度 `100%`，`border-collapse: collapse`，背景透明，字号 `0.933em`（`14px`），行高 `1.7`，底部外边距 `1.6em`（`24px`，对齐 Claude `mb-6`）。
 - **仅保留水平细分割线**：表头下方 `1px solid #d0d0d0`（强 hairline），数据行下方 `1px solid #ebebeb`（细 hairline）；**无顶线、无竖线、无斑马纹**。
 - 表头 `th`：`font-weight: 600`、顶部对齐、`padding: 8px 16px 8px 0`；单元格 `td`：`font-weight: 400`、顶部对齐、`padding: 8px 16px 8px 0`；末列 `padding-right: 0`。
 - 不得对 `th`/`td` 使用 `text-align: left !important`，以免破坏 `:---:` / `---:` 对齐语义。
@@ -202,7 +202,8 @@
 ### 5.6 分割线与 Frontmatter / Properties
 
 - `hr`：`1px` 实线，`#ebebeb`（Obsidian 显式覆盖 `--hr-thickness: 1px`），上下外边距 `24px`（`my-3` + `gap-3`），左右微缩 `6px`。
-- Frontmatter（Typora `pre.md-meta-block`）与 Properties（Obsidian `.metadata-container`）：对齐 Claude 无框设计——**无背景、无边框、无圆角、无阴影**；Obsidian 以两列键值形式呈现（左列无衬线 `12px` 次要灰首字母大写键名，右列无衬线 `14px`–`15px` 正文色值，标签去芯片背景）。
+- **Obsidian Properties（`.metadata-container`）**：通过 CSS `subgrid` 对齐 Claude 双列网格（`grid-template-columns: 4.5em minmax(0, 1fr)`、列距 `32px`、行距 `16px`、上边距 `24px`、下边距 `36px`）；左列无衬线 `0.8em`（`12px`）次要灰首字母大写键名，右列无衬线统一 `1em`（`15px`）主文字色值（防 `em` 嵌套缩字），标签去芯片背景逗号分隔，日期右侧链接图标默认隐藏（悬停行时显示），行垂直居中对齐且无聚焦框线。（注：Obsidian 将日期渲染为 `YYYY/MM/DD`、将 `1.0` 解析为 `1` 属原生属性编辑器行为，纯 CSS 无法改写文本值。）
+- **Typora Frontmatter（`pre.md-meta-block`）**：去卡片边框与底色，对齐无衬线与留白（底部 `36px`）。**平台限制说明**：Typora 内部把 YAML Frontmatter 输出为单一纯文本节点（无键值子标签），纯 CSS 主题无法将其重排为双列键值网格。
 
 ### 5.7 Callout（Obsidian）与不支持标签
 
@@ -212,7 +213,7 @@
 ### 5.8 Mermaid 流程图
 
 - 外容器：`1px solid #ebebeb` 边框、`12px` 圆角、`#ffffff` 底色、`16px` 内边距。
-- 节点矩形填充 `#f0f0f0`、细边 `#e5e5e5`；连线与箭头使用中性灰 `#b8b8b8`；文字使用 UI 无衬线体。
+- 节点矩形填充 `#f0f0f0`、细边 `#e5e5e5`、直角（`rx/ry: 0`）；连线与箭头使用中性灰 `#b8b8b8`（Obsidian 须覆盖 `svg.pele path:not(.pele-marker)` 与 `path.pele-marker`）；文字使用 UI 无衬线体。
 
 ---
 
