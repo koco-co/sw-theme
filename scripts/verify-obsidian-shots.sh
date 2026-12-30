@@ -59,6 +59,13 @@ while [ $# -gt 0 ]; do
   shift
 done
 
+if [ $# -gt 0 ]; then
+  [ -z "$VAULT_DIR" ] || die "only one VAULT_DIR may be given"
+  VAULT_DIR="$1"
+  shift
+  [ $# -eq 0 ] || die "too many arguments"
+fi
+
 command -v obsidian >/dev/null 2>&1 || die "obsidian CLI not found in PATH"
 [ -f "$REPO_ROOT/SHOWCASE.md" ] || die "missing $REPO_ROOT/SHOWCASE.md"
 

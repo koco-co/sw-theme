@@ -18,19 +18,44 @@ for sh_file in scripts/*.sh scripts/lib/*.sh; do
 done
 
 echo "[check] 2/4 Installer smoke tests (temp directories)"
+DRY_TYPORA="$TMP_DIR/dry-typora"
+DRY_VAULT="$TMP_DIR/dry-vault"
+mkdir -p "$DRY_TYPORA" "$DRY_VAULT/.obsidian"
+
+./scripts/install-typora.sh --dry-run "$DRY_TYPORA" >/dev/null
+./scripts/install-obsidian.sh --dry-run --no-fonts "$DRY_VAULT" >/dev/null
+[ -z "$(find "$DRY_TYPORA" -mindepth 1 -maxdepth 1)" ] || { echo "FAIL: install-typora.sh --dry-run wrote files" >&2; exit 1; }
+[ ! -e "$DRY_VAULT/.obsidian/snippets" ] || { echo "FAIL: install-obsidian.sh --dry-run wrote files" >&2; exit 1; }
+
 MOCK_TYPORA="$TMP_DIR/typora-themes"
 MOCK_VAULT="$TMP_DIR/obsidian-vault"
-mkdir -p "$MOCK_TYPORA" "$MOCK_VAULT/.obsidian"
+MOCK_XDG="$TMP_DIR/xdg-data"
+mkdir -p "$MOCK_TYPORA" "$MOCK_VAULT/.obsidian" "$MOCK_XDG"
 
 ./scripts/install-typora.sh "$MOCK_TYPORA" >/dev/null
-./scripts/install-obsidian.sh "$MOCK_VAULT" --no-fonts >/dev/null
+SW_THEME_PLATFORM=linux XDG_DATA_HOME="$MOCK_XDG" ./scripts/install-obsidian.sh "$MOCK_VAULT" --with-fonts >/dev/null 2>&1
 
 for css in claude-like.css claude-like-grey.css claude-like-dark.css; do
   test -f "$MOCK_TYPORA/$css" || { echo "FAIL: missing installed $css" >&2; exit 1; }
 done
 test -f "$MOCK_TYPORA/claude-like/base.css" || { echo "FAIL: missing installed claude-like/base.css" >&2; exit 1; }
 test -f "$MOCK_VAULT/.obsidian/snippets/Claude for Minimal.css" || { echo "FAIL: missing installed Obsidian snippet" >&2; exit 1; }
-echo "  ok: Typora & Obsidian installers produced expected outputs"
+for font in AnthropicSerifWebText.ttf AnthropicSansWebText.ttf AnthropicMonoWeb.ttf; do
+  test -f "$MOCK_XDG/fonts/claude-for-minimal/$font" || { echo "FAIL: missing installed Obsidian font $font" >&2; exit 1; }
+done
+
+typora_rerun="$(./scripts/install-typora.sh "$MOCK_TYPORA")"
+case "$typora_rerun" in
+  *"unchanged:"*) ;;
+  *) echo "FAIL: install-typora.sh rerun was not idempotent" >&2; exit 1 ;;
+esac
+obsidian_rerun="$(./scripts/install-obsidian.sh "$MOCK_VAULT" --no-fonts)"
+case "$obsidian_rerun" in
+  *"unchanged:"*) ;;
+  *) echo "FAIL: install-obsidian.sh rerun was not idempotent" >&2; exit 1 ;;
+esac
+./scripts/verify-obsidian-shots.sh --help >/dev/null
+echo "  ok: Typora & Obsidian installers (dry-run, install, fonts, idempotency) passed"
 
 echo "[check] 3/4 CSS syntax, forbidden legacy tokens & asset references"
 echo "[check] 4/4 DESIGN.md token alignment"
