@@ -52,6 +52,7 @@
     --font-mono: "Anthropic Mono Web", Menlo, Monaco, "SF Mono", Consolas, "Songti SC", "Noto Serif SC", monospace;
     --table-alt-color: transparent;
     --inline-code-border-color: transparent;
+    --hr-color: var(--border-color);
     --active-file-bg-color: var(--nav-active-bg-color);
     --active-file-text-color: var(--heading-color);
     --active-file-border-color: transparent;
@@ -184,35 +185,39 @@ h6 code {
 h1 {
     font-size: 1.467em;
     line-height: 1.2;
-    margin-top: 1.09em;
-    margin-bottom: 0.36em;
+    margin-top: 1.03em;
+    margin-bottom: 0.41em;
 }
 
 h2 {
     font-size: 1.2em;
     line-height: 1.47;
-    margin-top: 1.33em;
-    margin-bottom: 0.44em;
+    margin-top: 1.083em;
+    margin-bottom: 0.39em;
 }
 
 h3 {
     font-size: 1.067em;
     line-height: 1.5;
-    margin-top: 1.25em;
-    margin-bottom: 0.5em;
+    margin-top: 1.219em;
+    margin-bottom: 0.5625em;
+}
+
+h2 + h3 {
+    margin-top: 0.9375em;
 }
 
 h4 {
     font-size: 1.067em;
     line-height: 1.5;
-    margin-top: 1.25em;
-    margin-bottom: 0.5em;
+    margin-top: 1em;
+    margin-bottom: 0.5625em;
 }
 
 h5 {
     font-size: 0.933em;
     line-height: 1.43;
-    margin-top: 1.43em;
+    margin-top: 1.143em;
     margin-bottom: 0.57em;
     font-variant: normal;
     text-transform: none;
@@ -221,7 +226,7 @@ h5 {
 h6 {
     font-size: 0.933em;
     line-height: 1.43;
-    margin-top: 1.43em;
+    margin-top: 1.143em;
     margin-bottom: 0.57em;
     color: var(--heading-color);
     font-variant: normal;
@@ -229,12 +234,11 @@ h6 {
 }
 
 /* Prose, emphasis, strikethrough & footnotes */
-p,
-blockquote,
-ul,
-ol,
-dl,
-table {
+p {
+    margin: 0 0 0.8em;
+}
+
+dl {
     margin: 0.8em 0;
 }
 
@@ -287,12 +291,35 @@ sup.md-footnote a {
 hr {
     height: 1px;
     padding: 0;
-    margin: 24px 6px;
-    background-color: var(--border-color);
+    margin: 20px 6px 37px;
+    background-color: var(--hr-color);
     border: 0 none;
     overflow: hidden;
     box-sizing: content-box;
     opacity: var(--hr-opacity);
+}
+
+p + hr,
+blockquote + hr {
+    margin-top: 23px;
+}
+
+blockquote:has(ul) + hr {
+    margin-top: 35px;
+}
+
+ul + hr,
+ol + hr {
+    margin-top: 41px;
+}
+
+.md-table-fig + hr,
+figure.table-figure + hr {
+    margin-top: 49px;
+}
+
+.md-math-block + hr {
+    margin-top: 33px;
 }
 
 /* Lists & task lists */
@@ -303,7 +330,7 @@ li p.first {
 ul,
 ol {
     padding-left: 2.133em;
-    margin: 0.5em 0 0.8em;
+    margin: 0.5em 0 2.133em;
 }
 
 ul,
@@ -398,7 +425,7 @@ ol:last-child {
 blockquote {
     border-left: 4px solid var(--quote-border-color);
     background-color: var(--quote-bg-color);
-    margin: 0.8em 0 0.8em 8px;
+    margin: 6px 0 12px 8px;
     padding: 0 0 0 16px;
     color: var(--quote-text-color);
     border-radius: 0;
@@ -434,7 +461,7 @@ blockquote blockquote {
     border-left: 4px solid var(--quote-border-color);
     background-color: transparent;
     border-radius: 0;
-    margin: 0.8em 0 0.8em 8px;
+    margin: 6px 0 12px 8px;
     padding: 0 0 0 16px;
     color: var(--quote-text-color);
 }
@@ -455,8 +482,9 @@ blockquote blockquote {
 }
 
 /* Tables: horizontal hairlines only, respect column alignment */
-#write .md-table-fig {
-    margin: 0.8em 0 1.6em;
+#write .md-table-fig,
+figure.table-figure {
+    margin: 0 0 42px;
 }
 
 table {
@@ -467,7 +495,7 @@ table {
     border-bottom: 0;
     background-color: transparent;
     word-break: initial;
-    margin: 0.8em 0 1.6em;
+    margin: 0;
     font-size: 0.933em;
     line-height: 1.7;
 }
@@ -578,37 +606,57 @@ pre.md-fences {
     border: 1px solid var(--code-border-color);
     background-color: var(--code-bg-color);
     color: var(--code-text-color);
-    border-radius: 12px;
-    padding: 14px;
+    border-radius: 8px;
+    padding: 14px 22px;
     font-size: 0.933em;
     box-shadow: none;
-    margin: 0.75rem 0;
+    margin: 8px 0 20px;
     line-height: 1.625;
 }
 
 pre.md-fences[lang]:not([lang=""]) {
-    padding-top: 34px;
+    padding-top: 44px;
 }
 
-#write pre.md-fences.mock-cm[lang]:not([lang=""]) {
+#write pre.md-fences[lang]:not([lang=""]) {
     white-space: pre;
     overflow-x: auto;
     overflow-wrap: normal;
     word-break: normal;
 }
 
-#write pre.md-fences.mock-cm:not([lang]),
-#write pre.md-fences.mock-cm[lang=""] {
+#write pre.md-fences:not([lang]),
+#write pre.md-fences[lang=""] {
     white-space: pre-wrap;
-    overflow-x: auto;
+    overflow-x: visible;
     overflow-wrap: normal;
     word-break: normal;
+}
+
+#write pre.md-fences[lang]:not([lang=""]) .CodeMirror-wrap pre {
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+#write pre.md-fences:not([lang]) .CodeMirror-wrap pre,
+#write pre.md-fences[lang=""] .CodeMirror-wrap pre {
+    white-space: pre-wrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+#write pre.md-fences:not([lang]) .CodeMirror,
+#write pre.md-fences[lang=""] .CodeMirror,
+#write pre.md-fences:not([lang]) .CodeMirror-scroll,
+#write pre.md-fences[lang=""] .CodeMirror-scroll {
+    overflow: visible;
 }
 
 pre.md-fences[lang]:not([lang=""])::before {
     content: attr(lang);
     position: absolute;
-    top: 10px;
+    top: 16px;
     left: 14px;
     font-family: var(--font-ui);
     font-size: 0.75rem;
