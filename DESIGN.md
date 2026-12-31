@@ -4,7 +4,7 @@
 > 视觉基准：仓库原型图 `docs/assets/claude-native-style.png`（`SHOWCASE.md` 的 Claude 原生渲染长图）。
 > 所有客户端主题（Typora、Obsidian 及后续新增平台）在配色、字体、排版节奏、Markdown 组件、源码视图与外壳 UI 上均应以本文档为准。
 
-> **当前实现状态**：Typora（`typora/claude-like/base.css` 三套变体共享结构）与 Obsidian Light 阅读态均已按原型图完成标题间距、列表、引用、表格、分割线、代码块的对齐；其中 Light 使用原型实测的浅色 token，Grey / Dark 保留各自配色。Obsidian Light 阅读态同步为 680px 版心（相对居中右移 10px）、隐藏 inline title、Properties 紧凑双列；Obsidian Live Preview 的代码块仍保留 12px 圆角。
+> **当前实现状态**：Typora（`typora/claude-like/base.css` 三套变体共享结构）与 Obsidian Light 阅读态均已按原型图完成标题间距、列表、引用、表格、分割线、代码块的对齐；其中 Light 使用原型实测的浅色 token，Grey / Dark 保留各自配色。Obsidian Light 阅读态同步为 680px 版心（相对居中右移 10px）、隐藏 inline title；Light 阅读态 Properties 改用 Obsidian/Minimal 原生面板（显示类型图标、标签胶囊与添加按钮），Dark 阅读态与 Live Preview 保留自定义紧凑双列；Obsidian Live Preview 的代码块仍保留 12px 圆角。
 
 ---
 
@@ -17,7 +17,7 @@
    - **外壳 UI**（侧边栏、标签页、工具栏、面包屑、弹窗、菜单、状态栏、Properties/Frontmatter、代码块语言标签、Mermaid 标签）：使用干净的无衬线体（西文无衬线 + 系统黑体）。
    - **代码与源码语境**（行内代码、代码块、源码视图全文与行号槽）：统一使用等宽字体，中文回退衬线宋体以保持基线和谐。
 3. **克制的层级（Hairline & Subtle Weight）**
-   - 标题与强调统一使用半粗字重（`600`），通过紧凑字号梯度（H1 `22px` → H6 `14px`）、细灰水平分割线（Typora Light 表头 `#cecece`、行间 `#e0e0e0`）与留白建立秩序；引用块去底色仅留左侧 `4px` 竖条，Frontmatter 去卡片边框仅留键值留白。
+   - 标题与强调统一使用半粗字重（`600`），通过紧凑字号梯度（H1 `22px` → H6 `14px`）、细灰水平分割线（Typora Light 表头 `#cecece`、行间 `#e0e0e0`）与留白建立秩序；引用块去底色仅留左侧 `4px` 竖条，自定义 Frontmatter / Properties 去卡片边框仅留键值留白（Obsidian Light 阅读态使用原生 Properties 面板）。
 4. **结构一致，色板可换（Token-Driven Variants）**
    - 浅色（Light）严格 1:1 复刻 Claude.ai 实测值；灰蓝（Grey）与深色（Dark）保留各自底色氛围，同步同一套布局、字号、字重、圆角、间距、组件规则及抬升后的多色 Shiki 语法色阶。
 
@@ -212,7 +212,8 @@
 ### 5.6 分割线与 Frontmatter / Properties
 
 - `hr`：`1px` 实线。Typora / Obsidian Light 颜色 `#e0e0e0`（Typora `--hr-color` / Obsidian `--claude-hr-color`），默认外边距 `20px 6px 37px`，并按前邻块微调上边距：普通段落/引用 `23px`、含列表的引用 `35px`、列表 `41px`、表格 `49px`、代码块 `20px`、数学块 `33px`。Obsidian 显式覆盖 `--hr-thickness: 1px`，并将原有 `24px` 上下边距改为上述原型值。
-- **Obsidian Properties（`.metadata-container`）**：Light 阅读态通过 CSS `subgrid` 对齐 Claude 双列网格（`grid-template-columns: 56px minmax(0, 1fr)`、列距 `28px`、行距 `11px`、上边距 `20px`、下边距 `30px`，行高 `32.6px`、行距 `43.6px`），取消原生 `-4px` 横移使标签左缘与版心对齐；左列无衬线 `0.8em`（`12.8px`）次要灰首字母大写键名，右列无衬线统一 `1em`（`16px`）主文字色值（防 `em` 嵌套缩字），标签去芯片背景逗号分隔，日期右侧链接图标默认隐藏（悬停行时显示），行垂直居中对齐且无聚焦框线。阅读视口顶部留白 `50px` 并隐藏 inline title，使首行键值与原型 `79.5px` 的起始位置对齐。（注：Obsidian 将日期渲染为 `YYYY/MM/DD`、将 `1.0` 解析为 `1` 属原生属性编辑器行为，纯 CSS 无法改写文本值。）
+- **Obsidian Light 阅读态 Properties（有意偏离原型）**：在 `body.theme-light .markdown-preview-view` 中不再套用 Claude 双列重排，交还 Obsidian / Minimal 原生 Properties：显示“笔记属性”标题、按属性类型自动生成的图标（文本、日期、标签、数字等）、日期链接图标、标签胶囊与“添加笔记属性”按钮，并保留原生 hover / focus / 编辑控件；因此属性名保持 Obsidian 原生小写形式，而非原型首字母大写。阅读视口顶部留白 `50px` 并隐藏 inline title，680px 版心保持不变。
+- **Obsidian Dark 阅读态与 Live Preview（含 Light / Dark）Properties**：通过 `:is(body.theme-dark, .markdown-source-view) .metadata-container` 限定，仅在这些视图保留自定义 Claude 双列 subgrid：`grid-template-columns: 4.5em minmax(0, 1fr)`、列距 `32px`、行距 `16px`、上/下边距 `1.6em` / `2.4em`（16px 基准下 `25.6px` / `38.4px`），行高约 `32.6px`；左列无衬线 `0.8em`（`12.8px`）次要灰首字母大写键名，右列无衬线 `1em`（`16px`）主文字色，隐藏类型图标、标题与添加按钮，标签去芯片背景逗号分隔，日期链接图标默认隐藏（悬停行时显示）。（注：Obsidian 将日期渲染为 `YYYY/MM/DD`、将 `1.0` 解析为 `1` 属原生属性编辑器行为，纯 CSS 无法改写文本值。）
 - **Typora Frontmatter（`pre.md-meta-block`）**：去卡片边框与底色，对齐无衬线与留白（底部 `36px`）。**平台限制说明**：Typora 内部把 YAML Frontmatter 输出为单一纯文本节点（无键值子标签），纯 CSS 主题无法将其重排为双列键值网格。
 
 ### 5.7 Callout（Obsidian）与不支持标签
@@ -278,7 +279,7 @@ typora/claude-like/
 - [ ] 浅色与深色模式色板、字号、字重、间距、圆角严格匹配 Claude.ai Artifact 实测值。
 - [ ] 预览态（衬线）/ 外壳 UI（无衬线）/ 代码与源码态（等宽）字体分离清晰。
 - [ ] 标题与表格使用等高数字（无 `oldstyle-nums`），表 7.2 左/中/右对齐正确。
-- [ ] Frontmatter / Properties 去框去底色，引用块与 Callout 去底色仅留左侧 `4px` 竖条。
+- [ ] Frontmatter / Properties 去框去底色（Obsidian Light 阅读态使用原生 Properties 面板与类型图标），引用块与 Callout 去底色仅留左侧 `4px` 竖条。
 - [ ] 行内代码为 `#f2f2f2` 小圆角芯片；Typora Light 代码块为 `#fffefe` 底 `#ebeaea` 细框 `8px` 圆角 + 多色 Shiki 语法高亮。
 - [ ] Typora Light 表格表头底线 `#cecece`、行间 `#e0e0e0`，无顶线、无竖线、无斑马纹。
 - [ ] 任务列表复选框为圆角方形（`#d1d1d1` 已勾选态），已完成文字无多余删除线。
