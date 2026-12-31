@@ -1999,8 +1999,8 @@ body.theme-light .markdown-preview-view .metadata-container {
 }
 
 body.theme-light .markdown-preview-view .metadata-properties {
-  grid-template-columns: 51.5px minmax(0, 1fr) !important;
-  column-gap: 32px !important;
+  grid-template-columns: 56px minmax(0, 1fr) !important;
+  column-gap: 28px !important;
   row-gap: 11px !important;
   align-items: center;
 }

@@ -212,7 +212,7 @@
 ### 5.6 分割线与 Frontmatter / Properties
 
 - `hr`：`1px` 实线。Typora / Obsidian Light 颜色 `#e0e0e0`（Typora `--hr-color` / Obsidian `--claude-hr-color`），默认外边距 `20px 6px 37px`，并按前邻块微调上边距：普通段落/引用 `23px`、含列表的引用 `35px`、列表 `41px`、表格 `49px`、代码块 `20px`、数学块 `33px`。Obsidian 显式覆盖 `--hr-thickness: 1px`，并将原有 `24px` 上下边距改为上述原型值。
-- **Obsidian Properties（`.metadata-container`）**：Light 阅读态通过 CSS `subgrid` 对齐 Claude 双列网格（`grid-template-columns: 51.5px minmax(0, 1fr)`、列距 `32px`、行距 `11px`、上边距 `20px`、下边距 `30px`，行高 `32.6px`、行距 `43.6px`），取消原生 `-4px` 横移使标签左缘与版心对齐；左列无衬线 `0.8em`（`12.8px`）次要灰首字母大写键名，右列无衬线统一 `1em`（`16px`）主文字色值（防 `em` 嵌套缩字），标签去芯片背景逗号分隔，日期右侧链接图标默认隐藏（悬停行时显示），行垂直居中对齐且无聚焦框线。阅读视口顶部留白 `50px` 并隐藏 inline title，使首行键值与原型 `79.5px` 的起始位置对齐。（注：Obsidian 将日期渲染为 `YYYY/MM/DD`、将 `1.0` 解析为 `1` 属原生属性编辑器行为，纯 CSS 无法改写文本值。）
+- **Obsidian Properties（`.metadata-container`）**：Light 阅读态通过 CSS `subgrid` 对齐 Claude 双列网格（`grid-template-columns: 56px minmax(0, 1fr)`、列距 `28px`、行距 `11px`、上边距 `20px`、下边距 `30px`，行高 `32.6px`、行距 `43.6px`），取消原生 `-4px` 横移使标签左缘与版心对齐；左列无衬线 `0.8em`（`12.8px`）次要灰首字母大写键名，右列无衬线统一 `1em`（`16px`）主文字色值（防 `em` 嵌套缩字），标签去芯片背景逗号分隔，日期右侧链接图标默认隐藏（悬停行时显示），行垂直居中对齐且无聚焦框线。阅读视口顶部留白 `50px` 并隐藏 inline title，使首行键值与原型 `79.5px` 的起始位置对齐。（注：Obsidian 将日期渲染为 `YYYY/MM/DD`、将 `1.0` 解析为 `1` 属原生属性编辑器行为，纯 CSS 无法改写文本值。）
 - **Typora Frontmatter（`pre.md-meta-block`）**：去卡片边框与底色，对齐无衬线与留白（底部 `36px`）。**平台限制说明**：Typora 内部把 YAML Frontmatter 输出为单一纯文本节点（无键值子标签），纯 CSS 主题无法将其重排为双列键值网格。
 
 ### 5.7 Callout（Obsidian）与不支持标签
