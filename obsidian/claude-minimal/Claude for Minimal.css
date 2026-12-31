@@ -134,10 +134,11 @@ body.theme-light.minimal-default-light {
 
   --claude-inline-code-bg: #f2f2f2;
   --claude-inline-code-text: #191919;
-  --claude-code-bg: #ffffff;
+  --claude-code-bg: #fffefe;
   --claude-code-text: #14181f;
   --claude-code-punct: #2b303b;
-  --claude-code-border: #ebebeb;
+  --claude-code-border: #ebeaea;
+  --claude-code-radius: 8px;
   --claude-code-lang: #666666;
   --claude-code-muted: #6e7687;
   --claude-code-keyword: #8100c2;
@@ -164,6 +165,9 @@ body.theme-light.minimal-default-light {
   --claude-panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.06),
     0 2px 8px rgba(0, 0, 0, 0.08),
     0 0 0 1px rgba(0, 0, 0, 0.06);
+  --claude-table-border-strong: #cecece;
+  --claude-table-row-border: #e0e0e0;
+  --claude-hr-color: #e0e0e0;
 
   --base-h: 0;
   --base-s: 0%;
@@ -1962,4 +1966,214 @@ body ::-webkit-scrollbar-thumb:hover {
   body {
     --claude-transition: 1ms linear;
   }
+}
+
+/* Reading view (Light): prototype-aligned 680px column and block rhythm.
+   Minimal loads after snippets, so scope these overrides and outrank its rules. */
+body.theme-light .markdown-preview-view {
+  --line-width: 680px;
+  --container-table-width: 680px;
+  --content-line-width: 680px;
+  padding-top: 50px;
+}
+
+body.theme-light .markdown-preview-view .inline-title {
+  display: none !important;
+}
+
+body.theme-light .markdown-preview-view.is-readable-line-width .markdown-preview-sizer > div:not(.markdown-preview-pusher) {
+  width: var(--line-width) !important;
+  max-width: var(--max-width);
+  margin-left: calc(50% - var(--line-width) / 2 + 10px) !important;
+  margin-right: auto !important;
+}
+
+/* Properties: six quiet label/value rows, no inline title. */
+body.theme-light .markdown-preview-view .metadata-container {
+  width: 100% !important;
+  margin: 20px 0 30px !important;
+  padding: 0 !important;
+  transform: none !important;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body.theme-light .markdown-preview-view .metadata-properties {
+  grid-template-columns: 51.5px minmax(0, 1fr) !important;
+  column-gap: 32px !important;
+  row-gap: 11px !important;
+  align-items: center;
+}
+
+/* Headings and prose: final Typora prototype-calibrated rhythm. */
+body.theme-light .markdown-preview-view .el-h1 > h1 {
+  margin-block: 1.03em 0.41em !important;
+}
+
+body.theme-light .markdown-preview-view .el-h2 > h2 {
+  margin-block: 1.083em 0.39em !important;
+}
+
+body.theme-light .markdown-preview-view .el-h3 > h3 {
+  margin-block: 1.219em 0.5625em !important;
+}
+
+body.theme-light .markdown-preview-view .el-h4 > h4 {
+  margin-block: 1em 0.5625em !important;
+}
+
+body.theme-light .markdown-preview-view .el-h5 > h5,
+body.theme-light .markdown-preview-view .el-h6 > h6 {
+  margin-block: 1.143em 0.57em !important;
+}
+
+body.theme-light .markdown-preview-view .el-h2 + .el-h3 > h3 {
+  margin-top: 0.9375em !important;
+}
+
+body.theme-light .markdown-preview-view .el-p > p {
+  margin: 0 0 0.8em !important;
+}
+
+/* Lists: roomier bottom rhythm, tight nested lists. */
+body.theme-light .markdown-preview-view .el-ul > ul,
+body.theme-light .markdown-preview-view .el-ol > ol {
+  margin: 0.5em 0 2.133em !important;
+}
+
+body.theme-light .markdown-preview-view li > ul,
+body.theme-light .markdown-preview-view li > ol {
+  margin: 0.22em 0 !important;
+}
+
+/* Quotes and horizontal rules. */
+body.theme-light .markdown-preview-view blockquote {
+  margin: 6px 0 12px 8px !important;
+  padding: 0 0 0 16px !important;
+}
+
+body.theme-light .markdown-preview-view hr {
+  height: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--claude-hr-color) !important;
+  background-color: transparent !important;
+  margin: 20px 6px 37px !important;
+}
+
+body.theme-light .markdown-preview-view .el-p + .el-hr hr,
+body.theme-light .markdown-preview-view .el-blockquote + .el-hr hr {
+  margin-top: 23px !important;
+}
+
+body.theme-light .markdown-preview-view .el-blockquote:has(ul) + .el-hr hr,
+body.theme-light .markdown-preview-view .el-blockquote:has(ol) + .el-hr hr {
+  margin-top: 35px !important;
+}
+
+body.theme-light .markdown-preview-view .el-ul + .el-hr hr,
+body.theme-light .markdown-preview-view .el-ol + .el-hr hr {
+  margin-top: 41px !important;
+}
+
+body.theme-light .markdown-preview-view .el-table + .el-hr hr {
+  margin-top: 49px !important;
+}
+
+body.theme-light .markdown-preview-view .el-math + .el-hr hr {
+  margin-top: 33px !important;
+}
+
+/* Tables: full-column, single hairlines, quiet bottom edge. */
+body.theme-light .markdown-preview-view .el-table {
+  padding: 0 !important;
+  margin-bottom: 42px !important;
+}
+
+body.theme-light .markdown-preview-view .el-table table {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  font-size: 0.933em;
+  line-height: 1.7;
+}
+
+body.theme-light .markdown-preview-view .el-table thead tr,
+body.theme-light .markdown-preview-view .el-table th {
+  border-bottom: 1px solid var(--claude-table-border-strong) !important;
+}
+
+body.theme-light .markdown-preview-view .el-table tbody tr,
+body.theme-light .markdown-preview-view .el-table td {
+  border-bottom: 1px solid var(--claude-table-row-border) !important;
+}
+
+body.theme-light .markdown-preview-view .el-table tbody tr:last-child,
+body.theme-light .markdown-preview-view .el-table tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+/* Code blocks: 8px radius, 22px side padding, language rail, plain blocks wrap prose without breaking tokens. */
+body.theme-light .markdown-preview-view pre {
+  border-radius: var(--claude-code-radius) !important;
+  padding: 14px 22px !important;
+  margin: 14px 0 24px !important;
+  font-size: 14px;
+  line-height: 1.625;
+}
+
+body.theme-light .markdown-preview-view .el-pre + .el-pre pre {
+  margin-top: 11px !important;
+}
+
+body.theme-light .markdown-preview-view .el-pre:has(+ .el-pre) pre {
+  margin-bottom: 11px !important;
+}
+
+body.theme-light .markdown-preview-view .el-pre:has(+ .el-hr) pre {
+  margin-bottom: 20px !important;
+}
+
+body.theme-light .markdown-preview-view .el-pre + .el-h2 > h2 {
+  margin-top: 35px !important;
+}
+
+body.theme-light .markdown-preview-view pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text):not(.language-txt) {
+  padding-top: 44px !important;
+  white-space: pre !important;
+  overflow-x: auto !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+body.theme-light .markdown-preview-view pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text):not(.language-txt) > code {
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+body.theme-light .markdown-preview-view pre:not([class*="language-"]),
+body.theme-light .markdown-preview-view pre.language-plain,
+body.theme-light .markdown-preview-view pre.language-text,
+body.theme-light .markdown-preview-view pre.language-txt {
+  white-space: pre-wrap !important;
+  overflow-x: visible !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+body.theme-light .markdown-preview-view pre:not([class*="language-"]) > code,
+body.theme-light .markdown-preview-view pre.language-plain > code,
+body.theme-light .markdown-preview-view pre.language-text > code,
+body.theme-light .markdown-preview-view pre.language-txt > code {
+  white-space: pre-wrap !important;
+  overflow-x: visible !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+body.theme-light .markdown-preview-view pre[class*="language-"]:not(.frontmatter):not(.language-plain):not(.language-text):not(.language-txt)::before {
+  top: 16px !important;
+  left: 14px;
+  font-size: 0.75rem;
+  line-height: 1.2;
 }

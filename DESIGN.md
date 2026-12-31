@@ -4,7 +4,7 @@
 > 视觉基准：仓库原型图 `docs/assets/claude-native-style.png`（`SHOWCASE.md` 的 Claude 原生渲染长图）。
 > 所有客户端主题（Typora、Obsidian 及后续新增平台）在配色、字体、排版节奏、Markdown 组件、源码视图与外壳 UI 上均应以本文档为准。
 
-> **当前实现状态**：Typora（`typora/claude-like/base.css` 三套变体共享结构）已按原型图完成标题间距、列表、引用、表格、分割线、代码块的预览态对齐；其中 Light 使用原型实测的浅色 token，Grey / Dark 保留各自配色。Obsidian Light 仍沿用上一版结构参数，待后续同步。
+> **当前实现状态**：Typora（`typora/claude-like/base.css` 三套变体共享结构）与 Obsidian Light 阅读态均已按原型图完成标题间距、列表、引用、表格、分割线、代码块的对齐；其中 Light 使用原型实测的浅色 token，Grey / Dark 保留各自配色。Obsidian Light 阅读态同步为 680px 版心（相对居中右移 10px）、隐藏 inline title、Properties 紧凑双列；Obsidian Live Preview 的代码块仍保留 12px 圆角。
 
 ---
 
@@ -81,13 +81,13 @@
 | 次要文字 | `#666666` | 引用文字、Frontmatter 键名、行号、次级控件（`--cds-text-secondary: #0009`） |
 | 弱化文字 | `#878787` | 辅助说明、占位符、图标（`--cds-neutral-400`） |
 | 代码语言标签 | `#666666` | 代码块左上角语言提示（如 `bash`） |
-| 细边框 / 分割线 | `#ebebeb` | 外壳与面板分割线、源码行号右竖线；Obsidian 仍用于代码块边框、表格行线与 `hr` |
-| 强边框 / 表头底线 | `#d0d0d0` | 外壳强边框、焦点边框、悬停态强调边框；Obsidian 仍用于表格 `th` 底线 |
-| Typora Light 代码块底色 | `#fffefe` | 浅色预览态代码块背景（`--code-bg-color`，原型实测） |
-| Typora Light 代码块边框 | `#ebeaea` | 浅色预览态代码块 `1px` 边框（`--code-border-color`，原型实测） |
-| Typora Light 表格表头底线 | `#cecece` | 浅色预览态 `th` 下方 `1px` 强线（`--table-border-strong-color`） |
-| Typora Light 表格行底线 | `#e0e0e0` | 浅色预览态数据行下方 `1px` 细线（`--table-row-border-color`） |
-| Typora Light `hr` 线 | `#e0e0e0` | 浅色预览态分割线（`--hr-color`） |
+| 细边框 / 分割线 | `#ebebeb` | 外壳与面板分割线、源码行号右竖线；Obsidian 外壳强/细边框变量保留此值，不再承担预览组件线色 |
+| 强边框 / 表头底线 | `#d0d0d0` | 外壳强边框、焦点边框、悬停态强调边框；预览表头底线改用下方 `#cecece` |
+| Typora / Obsidian Light 代码块底色 | `#fffefe` | 浅色预览态代码块背景（Typora `--code-bg-color` / Obsidian `--claude-code-bg`，原型实测） |
+| Typora / Obsidian Light 代码块边框 | `#ebeaea` | 浅色预览态代码块 `1px` 边框（Typora `--code-border-color` / Obsidian `--claude-code-border`，原型实测） |
+| Typora / Obsidian Light 表格表头底线 | `#cecece` | 浅色预览态 `th` 下方 `1px` 强线（`--table-border-strong-color` / `--claude-table-border-strong`） |
+| Typora / Obsidian Light 表格行底线 | `#e0e0e0` | 浅色预览态数据行下方 `1px` 细线（`--table-row-border-color` / `--claude-table-row-border`） |
+| Typora / Obsidian Light `hr` 线 | `#e0e0e0` | 浅色预览态分割线（`--hr-color` / `--claude-hr-color`） |
 | 悬停底色 | `#f2f2f2` | 列表项、按钮、导航项悬停、复制按钮底色（`--cds-fill-ghost-hover: #0000000d`） |
 | 导航选中底色 | `#e6e6e6` | 侧边栏当前文件圆角条、分段切换轨道（`--cds-fill-ghost-selected: #0000001a`） |
 | 源码当前行高亮 | `#f2f2f2` | 源码视图激活/悬停行整行底色 |
@@ -152,13 +152,15 @@
 | 默认 | `768px` | `24px 44px 104px` |
 | ≥ `1400px` | `768px` | `24px 44px 104px` |
 
+- Obsidian Light 阅读态：版心宽 `680px`，相对阅读视口居中右移 `10px`（复刻原型左侧留白 `144px` / 右侧 `123.5px` 的不对称），隐藏 inline title；Typora 保持居中。
+
 ### 4.2 圆角刻度
 
 | 层级 | 圆角值 | 用途 |
 | --- | --- | --- |
 | `xs` | `4px` | 行内代码芯片、任务复选框、标签 Pill |
-| `sm` | `8px` | 侧边栏选中项、标签页、分段切换、输入框、按钮、Tooltip、Typora Light 代码块 |
-| `md` | `12px` | Mermaid 卡片、TOC、弹窗、Quick Open（Obsidian 代码块仍为 `12px`） |
+| `sm` | `8px` | 侧边栏选中项、标签页、分段切换、输入框、按钮、Tooltip、Typora Light / Obsidian Light 阅读态代码块 |
+| `md` | `12px` | Mermaid 卡片、TOC、弹窗、Quick Open、Obsidian Live Preview 代码块 |
 | `lg` | `12px` | 大型浮层或扩展卡片 |
 | 引用块 | `0` | 无底色、无圆角，仅左侧 `4px` 竖条 |
 
@@ -181,7 +183,7 @@
 
 ### 5.2 列表、任务列表与引用
 
-- 无序/有序列表左缩进 `2.133em`（`32px`），列表项内边距 `0.533em`（`8px`），行间 `0.267em`（`4px`），上下外边距 `0.5em 0 2.133em`（Typora Light：上 `7.5px`、下 `32px`）。对齐原型：**全部层级无序列表均使用实心圆点 `disc`**，**全部层级有序列表均使用数字 `decimal`**。
+- 无序/有序列表左缩进 `2.133em`（`32px`），列表项内边距 `0.533em`（`8px`），行间 `0.267em`（`4px`），上下外边距 `0.5em 0 2.133em`（Typora / Obsidian Light：上 `7.5px`、下 `32px`）。对齐原型：**全部层级无序列表均使用实心圆点 `disc`**，**全部层级有序列表均使用数字 `decimal`**。
 - 无序列表圆点与正文同色（`currentColor`，浅色 `#191919` / 深色 `#eeeeee`）；Obsidian 须显式覆盖 `--list-marker-color`。
 - 任务列表复选框：`14px × 14px` 圆角方形（`4px` 圆角），未勾选 `1px solid #d1d1d1` 透明底，已勾选 `#d1d1d1` 填底 + 白色对勾（浅色实测）；已勾选项正文保持正常文字色，不添加删除线。
 - 引用块（`blockquote`）：左侧 `4px solid #e6e6e6`（`border-neutral-800/10`）、**无背景色、无圆角**、左缩进 `8px`、上下外边距 `6px 0 12px`（Typora Light 原型值）、内边距 `0 0 0 16px`、内部列表缩进 `1.33em`，文字取次要灰 `#666666`。
@@ -193,23 +195,24 @@
 
 ### 5.4 代码块（Fenced Code Block）
 
-- 容器（Typora Light 原型值）：`#fffefe` 底 + `1px solid #ebeaea` 细边框 + `8px` 圆角 + 无阴影，外边距 `8px 0 20px`，禁用连字；Obsidian 仍沿用 `#ffffff` 底、`#ebebeb` 边框、`12px` 圆角与 `0.75rem 0` 外边距。
+- 容器（Typora / Obsidian Light 原型值）：`#fffefe` 底 + `1px solid #ebeaea` 细边框 + `8px` 圆角 + 无阴影，禁用连字；Typora 外边距 `8px 0 20px`，Obsidian Light 阅读态外边距 `14px 0 24px`（相邻代码块 `11px`、代码块后 `h2` 上边距 `35px`、代码块后 `hr` 上边距 `20px`，以贴合原型段间距）。Obsidian Live Preview 仍保留 `12px` 圆角。
 - 内边距：`14px 22px`（带 `lang` 标签时头部 `padding-top: 44px`，左上角 `top: 16px; left: 14px` 显示 `12px` 无衬线次要灰语言标签）；原型实测代码正文距左边框约 `24px`。
+- Obsidian Light 阅读态代码字号固定 `14px`（`line-height: 1.625`），与原型 4 行 bash 块高约 `152px`、6 行无语言块高约 `166.5px` 对齐；Typora 以 `0.933em` 约等于 `14px`。
 - 换行策略（对齐原型）：有语言标记的代码块使用 `white-space: pre` + `overflow-x: auto`（横向滚动不折行）；无语言标记纯文本块使用 `white-space: pre-wrap; word-break: normal; overflow-wrap: normal; overflow-x: visible;`，并放开内层 `.CodeMirror` / `.CodeMirror-scroll` 的裁剪，使长连续 token 不折行且可延伸至右侧内边距，完整显示。
 - 嵌套重置：代码块内的 `code` / `pre` 必须清零 `background`、`border`、`padding` 与 `margin`。
 - Obsidian CM6 Live Preview 通过 `.HyperMD-codeblock` 逐行绘制 `border-inline`，仅在 `.HyperMD-codeblock-begin` / `.HyperMD-codeblock-end` 绘制上下边框与 `12px` 圆角。
 
 ### 5.5 表格（Table）
 
-- 宽度 `100%`，`border-collapse: collapse`，背景透明，字号 `0.933em`（`14px`），行高 `1.7`，底部外边距 `42px`（Typora Light 原型值；Obsidian 仍为 `1.6em` / `24px`）。
-- **仅保留水平细分割线**：Typora Light 表头下方 `1px solid #cecece`（强 hairline），数据行下方 `1px solid #e0e0e0`（细 hairline）；**无顶线、无竖线、无斑马纹**。Obsidian 仍使用 `#d0d0d0` / `#ebebeb`。
+- 宽度 `100%`，`border-collapse: collapse`，背景透明，字号 `0.933em`，行高 `1.7`，底部外边距 `42px`（Typora / Obsidian Light 原型值）。Obsidian Light 阅读态表格包裹层宽 `680px`、`padding: 0`、`margin-bottom: 42px`，内部 `table` 满宽且 `margin: 0`；Typora 由 `.md-table-fig` / `figure.table-figure` 承担底部 `42px`。
+- **仅保留水平细分割线**：Typora / Obsidian Light 表头下方 `1px solid #cecece`（强 hairline），数据行下方 `1px solid #e0e0e0`（细 hairline），末行无底线；**无顶线、无竖线、无斑马纹**。
 - 表头 `th`：`font-weight: 600`、顶部对齐、`padding: 8px 16px 8px 0`；单元格 `td`：`font-weight: 400`、顶部对齐、`padding: 8px 16px 8px 0`；末列 `padding-right: 0`。
 - 不得对 `th`/`td` 使用 `text-align: left !important`，以免破坏 `:---:` / `---:` 对齐语义。
 
 ### 5.6 分割线与 Frontmatter / Properties
 
-- `hr`：`1px` 实线。Typora Light 颜色 `#e0e0e0`（`--hr-color`），默认外边距 `20px 6px 37px`，并按前邻块微调上边距：普通段落/引用 `23px`、含列表的引用 `35px`、列表 `41px`、表格 `49px`、代码块 `20px`、数学块 `33px`。Obsidian 仍为 `#ebebeb`、上下 `24px`（显式覆盖 `--hr-thickness: 1px`）、左右微缩 `6px`。
-- **Obsidian Properties（`.metadata-container`）**：通过 CSS `subgrid` 对齐 Claude 双列网格（`grid-template-columns: 4.5em minmax(0, 1fr)`、列距 `32px`、行距 `16px`、上边距 `24px`、下边距 `36px`）；左列无衬线 `0.8em`（`12px`）次要灰首字母大写键名，右列无衬线统一 `1em`（`15px`）主文字色值（防 `em` 嵌套缩字），标签去芯片背景逗号分隔，日期右侧链接图标默认隐藏（悬停行时显示），行垂直居中对齐且无聚焦框线。（注：Obsidian 将日期渲染为 `YYYY/MM/DD`、将 `1.0` 解析为 `1` 属原生属性编辑器行为，纯 CSS 无法改写文本值。）
+- `hr`：`1px` 实线。Typora / Obsidian Light 颜色 `#e0e0e0`（Typora `--hr-color` / Obsidian `--claude-hr-color`），默认外边距 `20px 6px 37px`，并按前邻块微调上边距：普通段落/引用 `23px`、含列表的引用 `35px`、列表 `41px`、表格 `49px`、代码块 `20px`、数学块 `33px`。Obsidian 显式覆盖 `--hr-thickness: 1px`，并将原有 `24px` 上下边距改为上述原型值。
+- **Obsidian Properties（`.metadata-container`）**：Light 阅读态通过 CSS `subgrid` 对齐 Claude 双列网格（`grid-template-columns: 51.5px minmax(0, 1fr)`、列距 `32px`、行距 `11px`、上边距 `20px`、下边距 `30px`，行高 `32.6px`、行距 `43.6px`），取消原生 `-4px` 横移使标签左缘与版心对齐；左列无衬线 `0.8em`（`12.8px`）次要灰首字母大写键名，右列无衬线统一 `1em`（`16px`）主文字色值（防 `em` 嵌套缩字），标签去芯片背景逗号分隔，日期右侧链接图标默认隐藏（悬停行时显示），行垂直居中对齐且无聚焦框线。阅读视口顶部留白 `50px` 并隐藏 inline title，使首行键值与原型 `79.5px` 的起始位置对齐。（注：Obsidian 将日期渲染为 `YYYY/MM/DD`、将 `1.0` 解析为 `1` 属原生属性编辑器行为，纯 CSS 无法改写文本值。）
 - **Typora Frontmatter（`pre.md-meta-block`）**：去卡片边框与底色，对齐无衬线与留白（底部 `36px`）。**平台限制说明**：Typora 内部把 YAML Frontmatter 输出为单一纯文本节点（无键值子标签），纯 CSS 主题无法将其重排为双列键值网格。
 
 ### 5.7 Callout（Obsidian）与不支持标签
