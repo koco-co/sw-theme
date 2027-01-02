@@ -2,6 +2,15 @@
 
 个人 Typora / Obsidian 主题安装源，包含两套主题样式、所需字体与安装脚本。
 
+## 效果对比
+
+同一份 [SHOWCASE.md](SHOWCASE.md) 在浅色模式下的三端渲染，截取第 1–2 节（H1–H6 标题梯度与中英数混排段落）。点击缩略图可查看原尺寸裁切图。
+
+| Claude 官网原生（视觉基准） | Typora · Claude-like | Obsidian · Claude for Minimal |
+| :---: | :---: | :---: |
+| [![Claude 官网原生渲染：H1–H6 标题梯度与中英数混排段落](docs/assets/compare-claude-native.png)](docs/assets/compare-claude-native.png) | [![Typora Claude-like 浅色渲染：H1–H6 标题梯度与中英数混排段落](docs/assets/compare-typora.png)](docs/assets/compare-typora.png) | [![Obsidian Claude for Minimal 浅色渲染：H1–H6 标题梯度与中英数混排段落](docs/assets/compare-obsidian.png)](docs/assets/compare-obsidian.png) |
+| [完整长图](docs/assets/claude-native-style.png) | [完整长图](docs/assets/typora-claude-theme.png) | [完整长图](docs/assets/obsidian-claude-theme.png) |
+
 ## 目录结构
 
 ```text
